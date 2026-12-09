@@ -5,249 +5,1107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101015">
+
 <title>GTA VI Illegal Operations Database | Guac Gaming</title>
 <meta name="description" content="Search GTA VI illegal operations, gangs, locations, safe codes, loot and valuables with the Guac Gaming database.">
+
 <style>
-:root{color-scheme:dark;--bg:#101015;--panel:#1c1824;--panel2:#282033;--purple:#8c65bd;--pink:#ff79ae;--pinklight:#ffacd0;--gold:#e0ae43;--white:#f7f4fa;--muted:#b9b0c3;--border:#44334e;--green:#55b85c;--red:#ed4b4b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#392746 0,var(--bg) 58%);color:var(--white);font:16px/1.6 Arial,Helvetica,sans-serif}
+:root{
+ color-scheme:dark;
+ --bg:#101015;
+ --panel:#1c1824;
+ --panel2:#282033;
+ --purple:#8c65bd;
+ --pink:#ff79ae;
+ --pinklight:#ffacd0;
+ --gold:#e0ae43;
+ --white:#f7f4fa;
+ --muted:#b9b0c3;
+ --border:#44334e;
+ --green:#55b85c;
+ --red:#ed4b4b;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% -20%,#392746 0,var(--bg) 58%);
+ color:var(--white);
+ font:16px/1.6 Arial,Helvetica,sans-serif;
+}
+
 a{color:var(--pinklight)}
-.site-header,main,.site-footer{width:min(1100px,calc(100% - 32px));margin-inline:auto}
+
+.site-header,main,.site-footer{
+ width:min(1100px,calc(100% - 32px));
+ margin-inline:auto;
+}
+
 .site-header{padding:22px 0 8px}
-.back-link{display:inline-flex;gap:8px;align-items:center;color:var(--muted);text-decoration:none;font-size:.92rem}
+
+.back-link{
+ display:inline-flex;
+ gap:8px;
+ align-items:center;
+ color:var(--muted);
+ text-decoration:none;
+ font-size:.92rem;
+}
+
 .back-link:hover{color:var(--white)}
+
 .hero{padding:34px 0 26px}
-.eyebrow{color:var(--pink);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{margin:8px 0;font-size:clamp(2rem,6vw,3.35rem);line-height:1.08;letter-spacing:-.04em}
-.intro{max-width:760px;color:var(--muted);margin:0}
-.toolbar{display:grid;grid-template-columns:1fr auto;gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;margin:20px 0 12px}
-.search-wrap{position:relative}.search-wrap span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
-input[type=search]{width:100%;min-height:46px;padding:10px 14px 10px 40px;color:var(--white);background:#100d15;border:1px solid var(--border);border-radius:9px;font:inherit;outline:none}
-input[type=search]:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff79ae22}
-button{border:1px solid var(--border);border-radius:9px;padding:10px 14px;background:var(--panel2);color:var(--white);font:inherit;font-weight:650;cursor:pointer}
-button:hover,button:focus-visible{border-color:var(--pink);outline:none}
+
+.eyebrow{
+ color:var(--pink);
+ font-size:.76rem;
+ font-weight:800;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+}
+
+h1{
+ margin:8px 0;
+ font-size:clamp(2rem,6vw,3.35rem);
+ line-height:1.08;
+ letter-spacing:-.04em;
+}
+
+.intro{
+ max-width:760px;
+ color:var(--muted);
+ margin:0;
+}
+
+.toolbar{
+ display:grid;
+ grid-template-columns:1fr auto;
+ gap:12px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:14px;
+ margin:20px 0 12px;
+}
+
+.search-wrap{position:relative}
+
+.search-wrap span{
+ position:absolute;
+ left:13px;
+ top:50%;
+ transform:translateY(-50%);
+ color:var(--muted);
+}
+
+input[type=search]{
+ width:100%;
+ min-height:46px;
+ padding:10px 14px 10px 40px;
+ color:var(--white);
+ background:#100d15;
+ border:1px solid var(--border);
+ border-radius:9px;
+ font:inherit;
+ outline:none;
+}
+
+input[type=search]:focus{
+ border-color:var(--pink);
+ box-shadow:0 0 0 3px #ff79ae22;
+}
+
+button{
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:10px 14px;
+ background:var(--panel2);
+ color:var(--white);
+ font:inherit;
+ font-weight:650;
+ cursor:pointer;
+}
+
+button:hover,button:focus-visible{
+ border-color:var(--pink);
+ outline:none;
+}
+
+button:disabled{
+ opacity:.6;
+ cursor:wait;
+}
+
 .toolbar button{white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 15px}
-.filter-button{padding:7px 12px;font-size:.82rem;border-radius:30px;background:#211a2b;color:var(--muted)}
-.filter-button.active{background:#492b43;border-color:var(--pink);color:var(--pinklight)}
-.status-row{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;color:var(--muted);font-size:.85rem;padding:0 3px 14px}
+
+.filters{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:12px 0 15px;
+}
+
+.filter-button{
+ padding:7px 12px;
+ font-size:.82rem;
+ border-radius:30px;
+ background:#211a2b;
+ color:var(--muted);
+}
+
+.filter-button.active{
+ background:#492b43;
+ border-color:var(--pink);
+ color:var(--pinklight);
+}
+
+.status-row{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px 16px;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:.85rem;
+ padding:0 3px 14px;
+}
+
 .status-row strong{color:var(--white)}
-.gang{margin:14px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#17131e}
-.gang>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 18px;background:linear-gradient(100deg,#392544,#211a2b);font-size:1.08rem;font-weight:800}
-.gang>summary::-webkit-details-marker,.operation>summary::-webkit-details-marker{display:none}
-.gang>summary:after{content:"+";color:var(--pink);font-size:1.35rem;line-height:1}
+
+.gang{
+ margin:14px 0;
+ border:1px solid var(--border);
+ border-radius:14px;
+ overflow:hidden;
+ background:#17131e;
+}
+
+.gang>summary{
+ list-style:none;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:14px;
+ padding:17px 18px;
+ background:linear-gradient(100deg,#392544,#211a2b);
+ font-size:1.08rem;
+ font-weight:800;
+}
+
+.gang>summary::-webkit-details-marker,
+.operation>summary::-webkit-details-marker{
+ display:none;
+}
+
+.gang>summary:after{
+ content:"+";
+ color:var(--pink);
+ font-size:1.35rem;
+ line-height:1;
+}
+
 .gang[open]>summary:after{content:"−"}
-.gang-count{color:var(--muted);font-size:.8rem;font-weight:600;white-space:nowrap}
+
+.gang-count{
+ color:var(--muted);
+ font-size:.8rem;
+ font-weight:600;
+ white-space:nowrap;
+}
+
 .gang-content{padding:10px 12px}
-.operation{border:1px solid var(--border);border-radius:11px;background:var(--panel);margin:9px 0;overflow:hidden}
-.operation>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:14px 15px;font-weight:750}
+
+.operation{
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:var(--panel);
+ margin:9px 0;
+ overflow:hidden;
+}
+
+.operation>summary{
+ list-style:none;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ cursor:pointer;
+ padding:14px 15px;
+ font-weight:750;
+}
+
 .operation>summary:hover{background:#ffffff08}
-.operation>summary:after{content:"＋";color:var(--muted);font-size:.9rem}
+
+.operation>summary:after{
+ content:"＋";
+ color:var(--muted);
+ font-size:.9rem;
+}
+
 .operation[open]>summary:after{content:"−"}
-.operation-title{min-width:0}.operation-subtitle{display:block;color:var(--muted);font-size:.78rem;font-weight:500;margin-top:2px}
-.operation-body{padding:0 15px 17px;border-top:1px solid var(--border)}
+
+.operation-title{min-width:0}
+
+.operation-subtitle{
+ display:block;
+ color:var(--muted);
+ font-size:.78rem;
+ font-weight:500;
+ margin-top:2px;
+}
+
+.operation-body{
+ padding:0 15px 17px;
+ border-top:1px solid var(--border);
+}
+
 .field{padding:13px 0 0}
-.field h3{margin:0 0 5px;color:var(--pink);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase}
-.field p{margin:0;color:#e7e0eb;white-space:pre-line;overflow-wrap:anywhere}
-.safe-code{display:inline-flex;align-items:center;gap:10px;margin-top:13px;padding:10px 14px;border:1px solid #8b6938;border-radius:9px;background:#e0ae4312}
-.safe-code .label{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.safe-code strong{font-size:1.35rem;letter-spacing:.12em;color:#ffe0a0;font-variant-numeric:tabular-nums}
-.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
-.badge{display:inline-flex;align-items:center;gap:5px;border:1px solid #574366;border-radius:7px;padding:4px 9px;background:#30243b;color:#eadcf5;font-size:.82rem;overflow-wrap:anywhere}
-.badge.narcotics{border-color:#80618e;background:#392744;color:#e8c5ff}
-.badge.jewelry{border-color:#9b7b3d;background:#3a3020;color:#ffe0a0}
-.badge.marked-bills,.badge.cash{border-color:#4c8b68;background:#1d352a;color:#a8e6bd}
-.valuable{background:#251f30;border-color:#685477}
-.valuable .type{font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--pinklight)}
-.valuable.weapon .type{color:#ff9d9d}.valuable.vehicle .type{color:#9dd8ff}.valuable.valuable-item .type{color:#ffe09a}
-.map-link{display:inline-block;margin-top:13px;font-weight:700;text-decoration:none}
+
+.field h3{
+ margin:0 0 5px;
+ color:var(--pink);
+ font-size:.75rem;
+ letter-spacing:.11em;
+ text-transform:uppercase;
+}
+
+.field p{
+ margin:0;
+ color:#e7e0eb;
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+
+.safe-code{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ margin-top:13px;
+ padding:10px 14px;
+ border:1px solid #8b6938;
+ border-radius:9px;
+ background:#e0ae4312;
+}
+
+.safe-code .label{
+ color:var(--gold);
+ font-size:.72rem;
+ font-weight:800;
+ letter-spacing:.12em;
+ text-transform:uppercase;
+}
+
+.safe-code strong{
+ font-size:1.35rem;
+ letter-spacing:.12em;
+ color:#ffe0a0;
+ font-variant-numeric:tabular-nums;
+}
+
+.badges{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:6px;
+}
+
+.badge{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ border:1px solid #574366;
+ border-radius:7px;
+ padding:4px 9px;
+ background:#30243b;
+ color:#eadcf5;
+ font-size:.82rem;
+ overflow-wrap:anywhere;
+}
+
+.badge.narcotics{
+ border-color:#80618e;
+ background:#392744;
+ color:#e8c5ff;
+}
+
+.badge.jewelry{
+ border-color:#9b7b3d;
+ background:#3a3020;
+ color:#ffe0a0;
+}
+
+.badge.marked-bills,.badge.cash{
+ border-color:#4c8b68;
+ background:#1d352a;
+ color:#a8e6bd;
+}
+
+.valuable{
+ background:#251f30;
+ border-color:#685477;
+}
+
+.valuable .type{
+ font-size:.66rem;
+ font-weight:900;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+ color:var(--pinklight);
+}
+
+.valuable.weapon .type{color:#ff9d9d}
+.valuable.vehicle .type{color:#9dd8ff}
+.valuable.valuable-item .type{color:#ffe09a}
+
+/* Operation image gallery */
+
+.operation-gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:10px;
+ margin-top:8px;
+}
+
+.operation-gallery a{
+ display:block;
+ overflow:hidden;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:#100d15;
+ transition:border-color .15s ease;
+}
+
+.operation-gallery a:hover{
+ border-color:var(--pink);
+}
+
+.operation-gallery img{
+ display:block;
+ width:100%;
+ height:auto;
+ object-fit:contain;
+}
+
+.map-link{
+ display:inline-block;
+ margin-top:13px;
+ font-weight:700;
+ text-decoration:none;
+}
+
 .map-link:hover{text-decoration:underline}
-.empty-state,.error-state{border:1px solid var(--border);border-radius:14px;padding:24px;background:var(--panel);color:var(--muted);text-align:center}
-.error-state strong{display:block;color:var(--white);margin-bottom:6px}
-.site-footer{padding:34px 0 42px;border-top:1px solid #302638;margin-top:36px;color:var(--muted);font-size:.84rem}
-.site-footer a{text-decoration:none;color:var(--pinklight)}
-.footer-brand{font-weight:900;font-size:18px;letter-spacing:1px;margin-bottom:6px}
-.guac{color:var(--green)}.gaming{color:var(--red)}
-@media(max-width:620px){.toolbar{grid-template-columns:1fr}.toolbar button{width:100%}.gang>summary{padding:15px;font-size:1rem}.gang-content{padding:8px}.operation>summary{padding:13px 12px}.safe-code{width:100%;justify-content:space-between}}
+
+.empty-state,.error-state{
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:24px;
+ background:var(--panel);
+ color:var(--muted);
+ text-align:center;
+}
+
+.error-state strong{
+ display:block;
+ color:var(--white);
+ margin-bottom:6px;
+}
+
+.site-footer{
+ padding:34px 0 42px;
+ border-top:1px solid #302638;
+ margin-top:36px;
+ color:var(--muted);
+ font-size:.84rem;
+}
+
+.site-footer a{
+ text-decoration:none;
+ color:var(--pinklight);
+}
+
+.footer-brand{
+ font-weight:900;
+ font-size:18px;
+ letter-spacing:1px;
+ margin-bottom:6px;
+}
+
+.guac{color:var(--green)}
+.gaming{color:var(--red)}
+
+@media(max-width:620px){
+ .toolbar{grid-template-columns:1fr}
+ .toolbar button{width:100%}
+ .gang>summary{
+  padding:15px;
+  font-size:1rem;
+ }
+ .gang-content{padding:8px}
+ .operation>summary{padding:13px 12px}
+ .safe-code{
+  width:100%;
+  justify-content:space-between;
+ }
+ .operation-gallery{
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ }
+}
 </style>
 </head>
+
 <body>
+
 <header class="site-header">
-<a class="back-link" href="gta6.html">← Back to the GTA VI Hub</a>
-<section class="hero">
-<div class="eyebrow">Guac Gaming • A Long Road · 100% Completion</div>
-<h1>GTA VI Illegal Operations</h1>
-<p class="intro">Explore illegal operations across Leonida. Search by gang, location, safe code, loot, weapons, vehicles and other discoveries. Information will grow as the database is updated.</p>
-</section>
+ <a class="back-link" href="gta6.html">← Back to the GTA VI Hub</a>
+
+ <section class="hero">
+  <div class="eyebrow">Guac Gaming • A Long Road · 100% Completion</div>
+  <h1>GTA VI Illegal Operations</h1>
+  <p class="intro">
+   Explore illegal operations across Leonida. Search by gang, location,
+   safe code, loot, weapons, vehicles and other discoveries.
+   Information will grow as the database is updated.
+  </p>
+ </section>
 </header>
+
 <main>
+
 <section class="toolbar" aria-label="Illegal operations database controls">
-<div class="search-wrap"><span aria-hidden="true">⌕</span><input id="operationSearch" type="search" placeholder="Search operations, gangs, locations, codes, loot..." autocomplete="off" aria-label="Search illegal operations"></div>
-<button id="refreshButton" type="button">↻ Refresh database</button>
+ <div class="search-wrap">
+  <span aria-hidden="true">⌕</span>
+  <input
+   id="operationSearch"
+   type="search"
+   placeholder="Search operations, gangs, locations, codes, loot..."
+   autocomplete="off"
+   aria-label="Search illegal operations">
+ </div>
+
+ <button id="refreshButton" type="button">↻ Refresh database</button>
 </section>
+
 <div class="filters" id="filters" aria-label="Filter by loot or item type">
-<button class="filter-button active" type="button" data-filter="all">All</button>
-<button class="filter-button" type="button" data-filter="Narcotics">Narcotics</button>
-<button class="filter-button" type="button" data-filter="Jewelry">Jewelry</button>
-<button class="filter-button" type="button" data-filter="Marked Bills">Marked Bills</button>
-<button class="filter-button" type="button" data-filter="Cash">Cash</button>
-<button class="filter-button" type="button" data-filter="Weapon">Weapons</button>
-<button class="filter-button" type="button" data-filter="Vehicle">Vehicles</button>
-<button class="filter-button" type="button" data-filter="Valuable">Valuables</button>
+ <button class="filter-button active" type="button" data-filter="all">All</button>
+ <button class="filter-button" type="button" data-filter="Narcotics">Narcotics</button>
+ <button class="filter-button" type="button" data-filter="Jewelry">Jewelry</button>
+ <button class="filter-button" type="button" data-filter="Marked Bills">Marked Bills</button>
+ <button class="filter-button" type="button" data-filter="Cash">Cash</button>
+ <button class="filter-button" type="button" data-filter="Weapon">Weapons</button>
+ <button class="filter-button" type="button" data-filter="Vehicle">Vehicles</button>
+ <button class="filter-button" type="button" data-filter="Valuable">Valuables</button>
 </div>
-<div class="status-row"><span id="operationCount">Loading operation data…</span><span id="lastUpdated"></span></div>
-<div id="database" aria-live="polite"><div class="empty-state">Loading the Illegal Operations database…</div></div>
+
+<div class="status-row">
+ <span id="operationCount">Loading operation data…</span>
+ <span id="lastUpdated"></span>
+</div>
+
+<div id="database" aria-live="polite">
+ <div class="empty-state">Loading the Illegal Operations database…</div>
+</div>
+
 </main>
+
 <footer class="site-footer">
-<div class="footer-brand"><span class="guac">GUAC</span><span class="gaming"> GAMING</span></div>
-<p><a href="gta6.html">← Return to the GTA VI Hub</a></p>
-<p>Grand Theft Auto VI is a trademark of Rockstar Games. Guac Gaming is an independent fan resource and is not affiliated with Rockstar Games.</p>
+ <div class="footer-brand">
+  <span class="guac">GUAC</span><span class="gaming"> GAMING</span>
+ </div>
+
+ <p><a href="gta6.html">← Return to the GTA VI Hub</a></p>
+
+ <p>
+  Grand Theft Auto VI is a trademark of Rockstar Games.
+  Guac Gaming is an independent fan resource and is not affiliated with Rockstar Games.
+ </p>
 </footer>
+
 <script>
-// Published worksheet CSV. Spreadsheet edits flow into this page when it refreshes.
+
+// Published worksheet CSV.
+// Spreadsheet edits flow into this page when it refreshes.
+
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQKs4MAkkAbPKVGFmCJNsv7GVwhh1Cn9-9REYoUTOk5g2IUqrAL8LDHTEQhz9i7A55gkPWMBoZrlov5/pub?gid=693716012&single=true&output=csv";
 
-const database=document.getElementById("database");
-const searchInput=document.getElementById("operationSearch");
-const countLabel=document.getElementById("operationCount");
-const updatedLabel=document.getElementById("lastUpdated");
-const refreshButton=document.getElementById("refreshButton");
-const filters=document.getElementById("filters");
-let allOperations=[];
-let activeFilter="all";
-let gangOpenState={};
+const database = document.getElementById("database");
+const searchInput = document.getElementById("operationSearch");
+const countLabel = document.getElementById("operationCount");
+const updatedLabel = document.getElementById("lastUpdated");
+const refreshButton = document.getElementById("refreshButton");
+const filters = document.getElementById("filters");
+
+let allOperations = [];
+let activeFilter = "all";
+let gangOpenState = {};
+
+// CSV parser supporting commas, quotation marks and line breaks inside cells.
 
 function parseCSV(text){
- const rows=[];let row=[],cell="",quoted=false;
+ const rows = [];
+ let row = [];
+ let cell = "";
+ let quoted = false;
+
  for(let i=0;i<text.length;i++){
-  const ch=text[i],next=text[i+1];
-  if(ch==='"'){if(quoted&&next==='"'){cell+='"';i++;}else quoted=!quoted;}
-  else if(ch===","&&!quoted){row.push(cell);cell="";}
-  else if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&next==="\n")i++;row.push(cell);if(row.some(v=>v.trim()!==""))rows.push(row);row=[];cell="";}
-  else cell+=ch;
+  const ch = text[i];
+  const next = text[i+1];
+
+  if(ch === '"'){
+   if(quoted && next === '"'){
+    cell += '"';
+    i++;
+   }else{
+    quoted = !quoted;
+   }
+  }else if(ch === "," && !quoted){
+   row.push(cell);
+   cell = "";
+  }else if((ch === "\n" || ch === "\r") && !quoted){
+   if(ch === "\r" && next === "\n") i++;
+   row.push(cell);
+
+   if(row.some(v => v.trim() !== "")){
+    rows.push(row);
+   }
+
+   row = [];
+   cell = "";
+  }else{
+   cell += ch;
+  }
  }
- row.push(cell);if(row.some(v=>v.trim()!==""))rows.push(row);return rows;
+
+ row.push(cell);
+
+ if(row.some(v => v.trim() !== "")){
+  rows.push(row);
+ }
+
+ return rows;
 }
-function norm(v){return String(v??"").replace(/^\uFEFF/,"").replace(/\s+/g," ").trim().toLowerCase();}
-function clean(v){return String(v??"").replace(/\r\n/g,"\n").replace(/\r/g,"\n").trim();}
-function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safeURL(v){try{const u=new URL(clean(v));return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
-function findHeader(headers,...names){return headers.findIndex(h=>names.includes(h));}
+
+function norm(value){
+ return String(value ?? "")
+  .replace(/^\uFEFF/,"")
+  .replace(/\s+/g," ")
+  .trim()
+  .toLowerCase();
+}
+
+function clean(value){
+ return String(value ?? "")
+  .replace(/\r\n/g,"\n")
+  .replace(/\r/g,"\n")
+  .trim();
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,character => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[character]));
+}
+
+function safeURL(value){
+ try{
+  const url = new URL(clean(value));
+
+  return ["https:","http:"].includes(url.protocol)
+   ? url.href
+   : "";
+ }catch{
+  return "";
+ }
+}
+
+function findHeader(headers,...names){
+ return headers.findIndex(header => names.includes(header));
+}
+
 function formatSafeCode(value){
- const v=clean(value);if(!v)return "";
- if(/^\d+(?:\.0+)?$/.test(v)){const n=String(Math.trunc(Number(v)));return n.padStart(4,"0");}
+ const v = clean(value);
+
+ if(!v) return "";
+
+ // Numeric safe codes are displayed with four digits.
+
+ if(/^\d+(?:\.0+)?$/.test(v)){
+  const number = String(Math.trunc(Number(v)));
+  return number.padStart(4,"0");
+ }
+
  return v;
 }
+
+// Read spreadsheet columns by their header names.
+
 function readOperations(csvText){
- const rows=parseCSV(csvText);if(rows.length<2)throw new Error("The published spreadsheet appears to be empty.");
- const headers=rows[0].map(norm);
- const col={
+
+ const rows = parseCSV(csvText);
+
+ if(rows.length < 2){
+  throw new Error("The published spreadsheet appears to be empty.");
+ }
+
+ const headers = rows[0].map(norm);
+
+ const col = {
   gang:findHeader(headers,"gang name","gang"),
   name:findHeader(headers,"illegal operation","operation name","operation"),
   location:findHeader(headers,"location"),
   safe:findHeader(headers,"safe code","safe codes"),
   loot:findHeader(headers,"loot type","loot types"),
   brief:findHeader(headers,"brief","description"),
-  items:findHeader(headers,"key valuables & collectables","key valuables and collectables","key valuables & collectibles","key valuables and collectibles"),
+  items:findHeader(
+   headers,
+   "key valuables & collectables",
+   "key valuables and collectables",
+   "key valuables & collectibles",
+   "key valuables and collectibles"
+  ),
   additional:findHeader(headers,"additional info","additional information"),
-  map:findHeader(headers,"map","map link","map url")
+  map:findHeader(headers,"map","map link","map url"),
+  image:findHeader(headers,"image url","image urls","images")
  };
- if(col.name<0||col.gang<0)throw new Error("The spreadsheet needs the Gang Name and Illegal Operation columns.");
- const get=(r,i)=>i<0?"":clean(r[i]);
- return rows.slice(1).map(r=>({
-  gang:get(r,col.gang)||"Other",
-  name:get(r,col.name),
-  location:get(r,col.location),
-  safe:formatSafeCode(get(r,col.safe)),
-  loot:get(r,col.loot),
-  brief:get(r,col.brief),
-  items:get(r,col.items),
-  additional:get(r,col.additional),
-  map:get(r,col.map)
- })).filter(op=>op.name);
-}
-function splitList(value){return clean(value).split(/[;\n]+/).map(x=>x.trim()).filter(Boolean);}
-function parseTypedItems(value){
- return splitList(value).map(entry=>{
-  const match=entry.match(/^(Weapon|Vehicle|Valuable)\s*:\s*(.*)$/i);
-  return match?{type:match[1][0].toUpperCase()+match[1].slice(1).toLowerCase(),name:match[2].trim()}:{type:"Item",name:entry};
- }).filter(x=>x.name);
-}
-function lootClass(value){return value.toLowerCase().replace(/\s+/g,"-");}
-function renderLoot(value){
- const values=splitList(value);if(!values.length)return "";
- return `<div class="badges">${values.map(v=>`<span class="badge ${escapeHTML(lootClass(v))}">${escapeHTML(v)}</span>`).join("")}</div>`;
-}
-function renderItems(value){
- const items=parseTypedItems(value);if(!items.length)return "";
- return `<div class="badges">${items.map(item=>{
-  const cls=item.type==="Weapon"?"weapon":item.type==="Vehicle"?"vehicle":item.type==="Valuable"?"valuable-item":"";
-  return `<span class="badge valuable ${cls}"><span class="type">${escapeHTML(item.type)}</span>${escapeHTML(item.name)}</span>`;
- }).join("")}</div>`;
-}
-function renderField(title,value){return value?`<section class="field"><h3>${escapeHTML(title)}</h3><p>${escapeHTML(value)}</p></section>`:"";}
-function renderOperation(op){
- const mapURL=safeURL(op.map);
- const safe=op.safe?`<div class="safe-code"><span class="label">Safe Code</span><strong>${escapeHTML(op.safe)}</strong></div>`:"";
- return `<details class="operation"><summary><span class="operation-title">${escapeHTML(op.name)}<span class="operation-subtitle">${escapeHTML([op.gang,op.location].filter(Boolean).join(" · "))}</span></span></summary>
- <div class="operation-body">
- ${op.loot?`<section class="field"><h3>Loot Type</h3>${renderLoot(op.loot)}</section>`:""}
- ${safe}
- ${renderField("Brief",op.brief)}
- ${op.items?`<section class="field"><h3>Key Valuables &amp; Collectables</h3>${renderItems(op.items)}</section>`:""}
- ${renderField("Additional Information",op.additional)}
- ${mapURL?`<a class="map-link" href="${escapeHTML(mapURL)}" target="_blank" rel="noopener noreferrer">View Map ↗</a>`:op.map?renderField("Map",op.map):""}
- </div></details>`;
-}
-function matchesFilter(op){
- if(activeFilter==="all")return true;
- if(["Narcotics","Jewelry","Marked Bills","Cash"].includes(activeFilter))return splitList(op.loot).some(x=>x.toLowerCase()===activeFilter.toLowerCase());
- return parseTypedItems(op.items).some(x=>x.type.toLowerCase()===activeFilter.toLowerCase());
-}
-function searchableText(op){return [op.name,op.gang,op.location,op.safe,op.loot,op.brief,op.items,op.additional,op.map].join(" ").toLowerCase();}
-function renderDatabase(){
- const query=searchInput.value.trim().toLowerCase();
- const filtered=allOperations.filter(op=>matchesFilter(op)&&(!query||searchableText(op).includes(query)));
- if(!filtered.length){
-  database.innerHTML=`<div class="empty-state">No operations match your search and filter. Try another keyword or choose All.</div>`;
-  countLabel.textContent="0 operations found";return;
+
+ if(col.name < 0 || col.gang < 0){
+  throw new Error("The spreadsheet needs the Gang Name and Illegal Operation columns.");
  }
- const gangs=[],byGang=new Map();
- filtered.forEach(op=>{if(!byGang.has(op.gang)){const group={name:op.gang,operations:[]};byGang.set(op.gang,group);gangs.push(group);}byGang.get(op.gang).operations.push(op);});
- database.innerHTML=gangs.map((group,index)=>{
-  const open=gangOpenState[group.name]??(index===0||query!==""||activeFilter!=="all");
-  return `<details class="gang" data-gang="${escapeHTML(group.name)}" ${open?"open":""}>
-   <summary><span>${escapeHTML(group.name)}</span><span class="gang-count">${group.operations.length} ${group.operations.length===1?"operation":"operations"}</span></summary>
-   <div class="gang-content">${group.operations.map(renderOperation).join("")}</div></details>`;
+
+ const get = (row,index) => index < 0 ? "" : clean(row[index]);
+
+ return rows.slice(1).map(row => ({
+  gang:get(row,col.gang) || "Other",
+  name:get(row,col.name),
+  location:get(row,col.location),
+  safe:formatSafeCode(get(row,col.safe)),
+  loot:get(row,col.loot),
+  brief:get(row,col.brief),
+  items:get(row,col.items),
+  additional:get(row,col.additional),
+  map:get(row,col.map),
+  image:get(row,col.image)
+ })).filter(operation => operation.name);
+}
+
+// Multiple entries in a cell can be separated by semicolons or line breaks.
+
+function splitList(value){
+ return clean(value)
+  .split(/[;\n]+/)
+  .map(item => item.trim())
+  .filter(Boolean);
+}
+
+// Parse Weapon, Vehicle and Valuable labels.
+
+function parseTypedItems(value){
+
+ return splitList(value).map(entry => {
+
+  const match = entry.match(/^(Weapon|Vehicle|Valuable)\s*:\s*(.*)$/i);
+
+  return match
+   ? {
+      type:match[1][0].toUpperCase() + match[1].slice(1).toLowerCase(),
+      name:match[2].trim()
+     }
+   : {
+      type:"Item",
+      name:entry
+     };
+
+ }).filter(item => item.name);
+}
+
+function lootClass(value){
+ return value.toLowerCase().replace(/\s+/g,"-");
+}
+
+function renderLoot(value){
+
+ const values = splitList(value);
+
+ if(!values.length) return "";
+
+ return `
+  <div class="badges">
+   ${values.map(item => `
+    <span class="badge ${escapeHTML(lootClass(item))}">
+     ${escapeHTML(item)}
+    </span>
+   `).join("")}
+  </div>
+ `;
+}
+
+function renderItems(value){
+
+ const items = parseTypedItems(value);
+
+ if(!items.length) return "";
+
+ return `
+  <div class="badges">
+   ${items.map(item => {
+
+    const cls =
+     item.type === "Weapon" ? "weapon" :
+     item.type === "Vehicle" ? "vehicle" :
+     item.type === "Valuable" ? "valuable-item" : "";
+
+    return `
+     <span class="badge valuable ${cls}">
+      <span class="type">${escapeHTML(item.type)}</span>
+      ${escapeHTML(item.name)}
+     </span>
+    `;
+
+   }).join("")}
+  </div>
+ `;
+}
+
+function renderField(title,value){
+
+ return value ? `
+  <section class="field">
+   <h3>${escapeHTML(title)}</h3>
+   <p>${escapeHTML(value)}</p>
+  </section>
+ ` : "";
+}
+
+// Render one or multiple Cloudinary images from the Image URL column.
+
+function renderImages(value){
+
+ const urls = splitList(value)
+  .map(safeURL)
+  .filter(Boolean);
+
+ if(!urls.length) return "";
+
+ return `
+  <section class="field">
+   <h3>Operation Photos</h3>
+
+   <div class="operation-gallery">
+
+    ${urls.map((url,index) => `
+     <a
+      href="${escapeHTML(url)}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open operation photo ${index+1}">
+
+      <img
+       src="${escapeHTML(url)}"
+       alt="Illegal operation screenshot ${index+1}"
+       loading="lazy"
+       onerror="this.closest('a').style.display='none'">
+
+     </a>
+    `).join("")}
+
+   </div>
+  </section>
+ `;
+}
+
+// Render an individual operation.
+
+function renderOperation(op){
+
+ const mapURL = safeURL(op.map);
+
+ const safe = op.safe ? `
+  <div class="safe-code">
+   <span class="label">Safe Code</span>
+   <strong>${escapeHTML(op.safe)}</strong>
+  </div>
+ ` : "";
+
+ return `
+  <details class="operation">
+
+   <summary>
+    <span class="operation-title">
+     ${escapeHTML(op.name)}
+     <span class="operation-subtitle">
+      ${escapeHTML([op.gang,op.location].filter(Boolean).join(" · "))}
+     </span>
+    </span>
+   </summary>
+
+   <div class="operation-body">
+
+    ${op.loot ? `
+     <section class="field">
+      <h3>Loot Type</h3>
+      ${renderLoot(op.loot)}
+     </section>
+    ` : ""}
+
+    ${safe}
+
+    ${renderField("Brief",op.brief)}
+
+    ${renderImages(op.image)}
+
+    ${op.items ? `
+     <section class="field">
+      <h3>Key Valuables &amp; Collectables</h3>
+      ${renderItems(op.items)}
+     </section>
+    ` : ""}
+
+    ${renderField("Additional Information",op.additional)}
+
+    ${
+     mapURL
+      ? `<a class="map-link" href="${escapeHTML(mapURL)}" target="_blank" rel="noopener noreferrer">View Map ↗</a>`
+      : op.map
+       ? renderField("Map",op.map)
+       : ""
+    }
+
+   </div>
+  </details>
+ `;
+}
+
+// Apply loot and item filters.
+
+function matchesFilter(op){
+
+ if(activeFilter === "all") return true;
+
+ if(["Narcotics","Jewelry","Marked Bills","Cash"].includes(activeFilter)){
+  return splitList(op.loot).some(
+   item => item.toLowerCase() === activeFilter.toLowerCase()
+  );
+ }
+
+ return parseTypedItems(op.items).some(
+  item => item.type.toLowerCase() === activeFilter.toLowerCase()
+ );
+}
+
+// Include image URLs in search results as well.
+
+function searchableText(op){
+
+ return [
+  op.name,
+  op.gang,
+  op.location,
+  op.safe,
+  op.loot,
+  op.brief,
+  op.items,
+  op.additional,
+  op.map,
+  op.image
+ ].join(" ").toLowerCase();
+}
+
+// Build the searchable, expandable database.
+
+function renderDatabase(){
+
+ const query = searchInput.value.trim().toLowerCase();
+
+ const filtered = allOperations.filter(operation =>
+  matchesFilter(operation) &&
+  (!query || searchableText(operation).includes(query))
+ );
+
+ if(!filtered.length){
+
+  database.innerHTML = `
+   <div class="empty-state">
+    No operations match your search and filter.
+    Try another keyword or choose All.
+   </div>
+  `;
+
+  countLabel.textContent = "0 operations found";
+  return;
+ }
+
+ const gangs = [];
+ const byGang = new Map();
+
+ filtered.forEach(operation => {
+
+  if(!byGang.has(operation.gang)){
+
+   const group = {
+    name:operation.gang,
+    operations:[]
+   };
+
+   byGang.set(operation.gang,group);
+   gangs.push(group);
+  }
+
+  byGang.get(operation.gang).operations.push(operation);
+ });
+
+ database.innerHTML = gangs.map((group,index) => {
+
+  const open =
+   gangOpenState[group.name] ??
+   (index === 0 || query !== "" || activeFilter !== "all");
+
+  return `
+   <details
+    class="gang"
+    data-gang="${escapeHTML(group.name)}"
+    ${open ? "open" : ""}>
+
+    <summary>
+     <span>${escapeHTML(group.name)}</span>
+     <span class="gang-count">
+      ${group.operations.length}
+      ${group.operations.length === 1 ? "operation" : "operations"}
+     </span>
+    </summary>
+
+    <div class="gang-content">
+     ${group.operations.map(renderOperation).join("")}
+    </div>
+
+   </details>
+  `;
+
  }).join("");
- countLabel.innerHTML=`<strong>${filtered.length}</strong> ${filtered.length===1?"operation":"operations"} shown across <strong>${gangs.length}</strong> ${gangs.length===1?"gang/group":"gangs/groups"}`;
- database.querySelectorAll(".gang").forEach(g=>g.addEventListener("toggle",()=>{gangOpenState[g.dataset.gang]=g.open;}));
+
+ countLabel.innerHTML = `
+  <strong>${filtered.length}</strong>
+  ${filtered.length === 1 ? "operation" : "operations"}
+  shown across
+  <strong>${gangs.length}</strong>
+  ${gangs.length === 1 ? "gang/group" : "gangs/groups"}
+ `;
+
+ database.querySelectorAll(".gang").forEach(group => {
+
+  group.addEventListener("toggle",() => {
+   gangOpenState[group.dataset.gang] = group.open;
+  });
+
+ });
 }
+
+// Fetch the latest published Google Sheets CSV.
+
 async function loadDatabase(){
- refreshButton.disabled=true;refreshButton.textContent="Loading…";
- database.innerHTML=`<div class="empty-state">Loading the Illegal Operations database…</div>`;
+
+ refreshButton.disabled = true;
+ refreshButton.textContent = "Loading…";
+
+ database.innerHTML = `
+  <div class="empty-state">
+   Loading the Illegal Operations database…
+  </div>
+ `;
+
  try{
-  const response=await fetch(CSV_URL+"&_="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error(`Google Sheets returned an error (${response.status}).`);
-  const csv=await response.text();const operations=readOperations(csv);
-  if(!operations.length)throw new Error("No operation rows were found. Check that the published CSV contains Illegal Operation names.");
-  allOperations=operations;renderDatabase();updatedLabel.textContent="Data loaded: "+new Date().toLocaleString();
+
+  const response = await fetch(
+   CSV_URL + "&_=" + Date.now(),
+   {cache:"no-store"}
+  );
+
+  if(!response.ok){
+   throw new Error(
+    `Google Sheets returned an error (${response.status}).`
+   );
+  }
+
+  const csv = await response.text();
+  const operations = readOperations(csv);
+
+  if(!operations.length){
+   throw new Error(
+    "No operation rows were found. Check that the published CSV contains Illegal Operation names."
+   );
+  }
+
+  allOperations = operations;
+
+  renderDatabase();
+
+  updatedLabel.textContent =
+   "Data loaded: " + new Date().toLocaleString();
+
  }catch(error){
+
   console.error(error);
-  database.innerHTML=`<div class="error-state"><strong>We couldn't load the Illegal Operations database.</strong>Please check your internet connection or confirm that the Google Sheet is still published to the web as a CSV. Then try Refresh database.<br><br><span>${escapeHTML(error.message||"Unknown loading error")}</span></div>`;
-  countLabel.textContent="Operation data unavailable";updatedLabel.textContent="";
- }finally{refreshButton.disabled=false;refreshButton.textContent="↻ Refresh database";}
+
+  database.innerHTML = `
+   <div class="error-state">
+    <strong>We couldn't load the Illegal Operations database.</strong>
+
+    Please check your internet connection or confirm that the
+    Google Sheet is still published to the web as a CSV.
+    Then try Refresh database.
+
+    <br><br>
+
+    <span>${escapeHTML(error.message || "Unknown loading error")}</span>
+   </div>
+  `;
+
+  countLabel.textContent = "Operation data unavailable";
+  updatedLabel.textContent = "";
+
+ }finally{
+
+  refreshButton.disabled = false;
+  refreshButton.textContent = "↻ Refresh database";
+
+ }
 }
+
+// Search as the visitor types.
+
 searchInput.addEventListener("input",renderDatabase);
+
+// Manually refresh the spreadsheet data.
+
 refreshButton.addEventListener("click",loadDatabase);
-filters.addEventListener("click",event=>{
- const button=event.target.closest("[data-filter]");if(!button)return;
- activeFilter=button.dataset.filter;
- filters.querySelectorAll(".filter-button").forEach(b=>b.classList.toggle("active",b===button));
+
+// Filter buttons.
+
+filters.addEventListener("click",event => {
+
+ const button = event.target.closest("[data-filter]");
+
+ if(!button) return;
+
+ activeFilter = button.dataset.filter;
+
+ filters.querySelectorAll(".filter-button").forEach(item => {
+  item.classList.toggle("active",item === button);
+ });
+
  renderDatabase();
+
 });
+
+// Initial database load.
+
 loadDatabase();
+
 </script>
+
 </body>
 </html>
-
