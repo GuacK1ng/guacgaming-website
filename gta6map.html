@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101015">
+  <title>GTA VI Interactive Map | Guac Gaming</title>
+  <meta name="description" content="Explore the Guac Gaming GTA VI interactive map of Leonida.">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    :root {
+      --bg: #101015;
+      --panel: #1c1824;
+      --panel2: #282033;
+      --purple: #8c65bd;
+      --pink: #ff79ae;
+      --pinklight: #ffacd0;
+      --gold: #e0ae43;
+      --green: #55b85c;
+      --red: #ed4b4b;
+      --text: #f3edf7;
+      --muted: #b9adbf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid #3b3048;
+      padding: 18px 5%;
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: block;
+      width: min(230px, 65vw);
+      height: auto;
+    }
+
+    .back-link {
+      color: var(--pink);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .back-link:hover { color: var(--pinklight); }
+
+    main {
+      max-width: 1500px;
+      margin: auto;
+      padding: 30px 5% 50px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 9px 0;
+      font-size: clamp(28px, 5vw, 42px);
+    }
+
+    h1 span { color: var(--pink); }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 10px auto;
+    }
+
+    .map-panel {
+      background: var(--panel);
+      border: 1px solid #3b3048;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 35px #0006;
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 5px 5px 13px;
+    }
+
+    .map-label {
+      color: var(--pinklight);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: var(--panel2);
+      border: 1px solid var(--purple);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--purple);
+    }
+
+    #map {
+      width: 100%;
+      height: min(72vh, 800px);
+      min-height: 420px;
+      background: #17131d;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .map-note {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 12px 5px 2px;
+      line-height: 1.5;
+    }
+
+    .leaflet-container {
+      background: #17131d;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .leaflet-control-zoom a {
+      background: var(--panel) !important;
+      color: var(--pink) !important;
+      border-color: var(--purple) !important;
+    }
+
+    .leaflet-control-attribution {
+      background: #101015dd !important;
+      color: #ddd !important;
+    }
+
+    .leaflet-control-attribution a {
+      color: var(--pinklight) !important;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid #30263b;
+      padding: 22px 15px;
+      font-size: 12px;
+    }
+
+    footer .green { color: var(--green); font-weight: bold; }
+    footer .red { color: var(--red); font-weight: bold; }
+
+    @media (max-width: 600px) {
+      header { padding: 15px 5%; }
+      main { padding: 22px 3% 35px; }
+      .header-inner { justify-content: center; }
+      .back-link { width: 100%; text-align: center; }
+      .map-panel { padding: 8px; }
+      .map-toolbar { justify-content: center; }
+      .controls { justify-content: center; }
+      #map { height: 65vh; min-height: 380px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" aria-label="Guac Gaming home">
+      <img
+        class="logo"
+        src="full logo with transparent background.png"
+        alt="Guac Gaming"
+      >
+    </a>
+    <a class="back-link" href="index.html">← Back to GTA VI Hub</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">Guac Gaming Exploration Tools</div>
+    <h1>GTA VI <span>Interactive Map</span></h1>
+    <p>
+      Explore Leonida with the Guac Gaming interactive map.
+      We're building this resource as we discover more of the world.
+    </p>
+  </section>
+
+  <section class="map-panel">
+    <div class="map-toolbar">
+      <div class="map-label">LEONIDA • YANIS V18 MAP</div>
+      <div class="controls">
+        <button id="zoomIn" type="button">＋ Zoom In</button>
+        <button id="zoomOut" type="button">− Zoom Out</button>
+        <button id="resetMap" type="button">Reset View</button>
+      </div>
+    </div>
+
+    <div id="map" aria-label="Interactive GTA VI map"></div>
+
+    <div class="map-note">
+      Use your mouse, trackpad, or fingers to move around and zoom.
+      Map discoveries and curated locations will be added in future updates.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="green">GUAC</span><span class="red"> GAMING</span>
+  <p>GTA VI Interactive Map</p>
+  <p>
+    Map tiles:
+    <a href="https://map.gtadb.org" target="_blank" rel="noopener">
+      GTADB and contributors
+    </a>
+    • Licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/"
+       target="_blank" rel="noopener">CC BY 4.0</a>
+  </p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // Map tiles are 256 x 256 pixels.
+  // GTADB filenames use the format zoom,y,x.jpg.
+
+  const tileRanges = {
+    0: { minX: 0, maxX: 3, minY: 0, maxY: 3 },
+    1: { minX: 1, maxX: 6, minY: 1, maxY: 6 },
+    2: { minX: 2, maxX: 12, minY: 2, maxY: 12 },
+    3: { minX: 5, maxX: 25, minY: 5, maxY: 24 },
+    4: { minX: 10, maxX: 51, minY: 10, maxY: 49 },
+    5: { minX: 21, maxX: 103, minY: 21, maxY: 99 }
+  };
+
+  const map = L.map("map", {
+    crs: L.CRS.Simple,
+    minZoom: 0,
+    maxZoom: 5,
+    zoomControl: true,
+    attributionControl: true,
+    maxBoundsViscosity: 0.8
+  });
+
+  // Establish the full map bounds using zoom-level 5 tiles.
+const southWest = L.point(
+  tileRanges[5].minX * 256,
+  (tileRanges[5].maxY + 1) * 256
+);
+
+const northEast = L.point(
+  (tileRanges[5].maxX + 1) * 256,
+  tileRanges[5].minY * 256
+);
+
+const mapBounds = L.latLngBounds(
+  map.unproject(southWest, 5),
+  map.unproject(northEast, 5)
+);
+
+// Load the GTA VI map tiles.
+const tileLayer = L.tileLayer(
+  "gta6map/tiles/yanis,18/{z}/{z},{y},{x}.jpg",
+  {
+    tileSize: 256,
+    minZoom: 0,
+    maxZoom: 5,
+    noWrap: true,
+    bounds: mapBounds,
+    attribution:
+      'Map tiles © <a href="https://map.gtadb.org" target="_blank">GTADB contributors</a> (CC BY 4.0)'
+  }
+).addTo(map);
+
+  map.setMaxBounds(mapBounds);
+  map.fitBounds(mapBounds);
+
+  document.getElementById("zoomIn").addEventListener("click", () => {
+    map.zoomIn();
+  });
+
+  document.getElementById("zoomOut").addEventListener("click", () => {
+    map.zoomOut();
+  });
+
+  document.getElementById("resetMap").addEventListener("click", () => {
+    map.fitBounds(mapBounds);
+  });
+</script>
+
+</body>
+</html>
