@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -388,14 +387,36 @@ button:disabled{
  object-fit:contain;
 }
 
-.map-link{
- display:inline-block;
- margin-top:13px;
- font-weight:700;
- text-decoration:none;
+/* Map action button */
+
+.operation-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:16px;
+ padding-top:13px;
+ border-top:1px solid var(--border);
 }
 
-.map-link:hover{text-decoration:underline}
+.map-link{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:9px 13px;
+ border:1px solid #685477;
+ border-radius:8px;
+ background:#30243b;
+ color:var(--pinklight);
+ font-weight:700;
+ text-decoration:none;
+ transition:background .15s ease,border-color .15s ease;
+}
+
+.map-link:hover{
+ background:#492b43;
+ border-color:var(--pink);
+ text-decoration:none;
+}
 
 .empty-state,.error-state{
  border:1px solid var(--border);
@@ -525,9 +546,12 @@ button:disabled{
 <script>
 
 // Published worksheet CSV.
-// Spreadsheet edits flow into this page when it refreshes.
-
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQKs4MAkkAbPKVGFmCJNsv7GVwhh1Cn9-9REYoUTOk5g2IUqrAL8LDHTEQhz9i7A55gkPWMBoZrlov5/pub?gid=693716012&single=true&output=csv";
+
+const MAP_PAGE_URL = "gta6map.html";
+
+const requestedOperationId =
+ new URLSearchParams(window.location.search).get("operation") || "";
 
 const database = document.getElementById("database");
 const searchInput = document.getElementById("operationSearch");
@@ -539,8 +563,6 @@ const filters = document.getElementById("filters");
 let allOperations = [];
 let activeFilter = "all";
 let gangOpenState = {};
-
-// CSV parser supporting commas, quotation marks and line breaks inside cells.
 
 function parseCSV(text){
  const rows = [];
@@ -612,12 +634,11 @@ function escapeHTML(value){
 }
 
 function safeURL(value){
+ const v = clean(value);
+ if(!v) return "";
  try{
-  const url = new URL(clean(value));
-
-  return ["https:","http:"].includes(url.protocol)
-   ? url.href
-   : "";
+  const url = new URL(v, window.location.href);
+  return ["https:","http:"].includes(url.protocol) ? url.href : "";
  }catch{
   return "";
  }
@@ -629,23 +650,15 @@ function findHeader(headers,...names){
 
 function formatSafeCode(value){
  const v = clean(value);
-
  if(!v) return "";
-
- // Numeric safe codes are displayed with four digits.
-
  if(/^\d+(?:\.0+)?$/.test(v)){
   const number = String(Math.trunc(Number(v)));
   return number.padStart(4,"0");
  }
-
  return v;
 }
 
-// Read spreadsheet columns by their header names.
-
 function readOperations(csvText){
-
  const rows = parseCSV(csvText);
 
  if(rows.length < 2){
@@ -655,9 +668,11 @@ function readOperations(csvText){
  const headers = rows[0].map(norm);
 
  const col = {
+  operationId:findHeader(headers,"operation id"),
   gang:findHeader(headers,"gang name","gang"),
   name:findHeader(headers,"illegal operation","operation name","operation"),
   location:findHeader(headers,"location"),
+  mapLocationId:findHeader(headers,"map location id"),
   safe:findHeader(headers,"safe code","safe codes"),
   loot:findHeader(headers,"loot type","loot types"),
   brief:findHeader(headers,"brief","description"),
@@ -677,12 +692,18 @@ function readOperations(csvText){
   throw new Error("The spreadsheet needs the Gang Name and Illegal Operation columns.");
  }
 
+ if(col.operationId < 0 || col.mapLocationId < 0){
+  throw new Error("The spreadsheet needs Operation ID and Map Location ID columns.");
+ }
+
  const get = (row,index) => index < 0 ? "" : clean(row[index]);
 
  return rows.slice(1).map(row => ({
+  operationId:get(row,col.operationId),
   gang:get(row,col.gang) || "Other",
   name:get(row,col.name),
   location:get(row,col.location),
+  mapLocationId:get(row,col.mapLocationId),
   safe:formatSafeCode(get(row,col.safe)),
   loot:get(row,col.loot),
   brief:get(row,col.brief),
@@ -693,8 +714,6 @@ function readOperations(csvText){
  })).filter(operation => operation.name);
 }
 
-// Multiple entries in a cell can be separated by semicolons or line breaks.
-
 function splitList(value){
  return clean(value)
   .split(/[;\n]+/)
@@ -702,14 +721,9 @@ function splitList(value){
   .filter(Boolean);
 }
 
-// Parse Weapon, Vehicle and Valuable labels.
-
 function parseTypedItems(value){
-
  return splitList(value).map(entry => {
-
   const match = entry.match(/^(Weapon|Vehicle|Valuable)\s*:\s*(.*)$/i);
-
   return match
    ? {
       type:match[1][0].toUpperCase() + match[1].slice(1).toLowerCase(),
@@ -719,7 +733,6 @@ function parseTypedItems(value){
       type:"Item",
       name:entry
      };
-
  }).filter(item => item.name);
 }
 
@@ -728,11 +741,8 @@ function lootClass(value){
 }
 
 function renderLoot(value){
-
  const values = splitList(value);
-
  if(!values.length) return "";
-
  return `
   <div class="badges">
    ${values.map(item => `
@@ -745,34 +755,27 @@ function renderLoot(value){
 }
 
 function renderItems(value){
-
  const items = parseTypedItems(value);
-
  if(!items.length) return "";
-
  return `
   <div class="badges">
    ${items.map(item => {
-
     const cls =
      item.type === "Weapon" ? "weapon" :
      item.type === "Vehicle" ? "vehicle" :
      item.type === "Valuable" ? "valuable-item" : "";
-
     return `
      <span class="badge valuable ${cls}">
       <span class="type">${escapeHTML(item.type)}</span>
       ${escapeHTML(item.name)}
      </span>
     `;
-
    }).join("")}
   </div>
  `;
 }
 
 function renderField(title,value){
-
  return value ? `
   <section class="field">
    <h3>${escapeHTML(title)}</h3>
@@ -781,10 +784,7 @@ function renderField(title,value){
  ` : "";
 }
 
-// Render one or multiple Cloudinary images from the Image URL column.
-
 function renderImages(value){
-
  const urls = splitList(value)
   .map(safeURL)
   .filter(Boolean);
@@ -794,35 +794,30 @@ function renderImages(value){
  return `
   <section class="field">
    <h3>Operation Photos</h3>
-
    <div class="operation-gallery">
-
     ${urls.map((url,index) => `
      <a
       href="${escapeHTML(url)}"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Open operation photo ${index+1}">
-
       <img
        src="${escapeHTML(url)}"
        alt="Illegal operation screenshot ${index+1}"
        loading="lazy"
        onerror="this.closest('a').style.display='none'">
-
      </a>
     `).join("")}
-
    </div>
   </section>
  `;
 }
 
-// Render an individual operation.
-
 function renderOperation(op){
-
  const mapURL = safeURL(op.map);
+ const mapMarkerURL = !mapURL && op.mapLocationId
+  ? `${MAP_PAGE_URL}?location=${encodeURIComponent(op.mapLocationId)}`
+  : "";
 
  const safe = op.safe ? `
   <div class="safe-code">
@@ -831,8 +826,35 @@ function renderOperation(op){
   </div>
  ` : "";
 
+ const mapLink = mapURL
+  ? `
+    <div class="operation-actions">
+     <a
+      class="map-link"
+      href="${escapeHTML(mapURL)}"
+      target="_blank"
+      rel="noopener noreferrer">
+      View Map ↗
+     </a>
+    </div>
+   `
+  : mapMarkerURL
+   ? `
+     <div class="operation-actions">
+      <a
+       class="map-link"
+       href="${escapeHTML(mapMarkerURL)}">
+       View on Map →
+      </a>
+     </div>
+    `
+   : op.map
+    ? renderField("Map",op.map)
+    : "";
+
+
  return `
-  <details class="operation">
+  <details class="operation" id="operation-${escapeHTML(op.operationId)}">
 
    <summary>
     <span class="operation-title">
@@ -867,23 +889,14 @@ function renderOperation(op){
 
     ${renderField("Additional Information",op.additional)}
 
-    ${
-     mapURL
-      ? `<a class="map-link" href="${escapeHTML(mapURL)}" target="_blank" rel="noopener noreferrer">View Map ↗</a>`
-      : op.map
-       ? renderField("Map",op.map)
-       : ""
-    }
+    ${mapLink}
 
    </div>
   </details>
  `;
 }
 
-// Apply loot and item filters.
-
 function matchesFilter(op){
-
  if(activeFilter === "all") return true;
 
  if(["Narcotics","Jewelry","Marked Bills","Cash"].includes(activeFilter)){
@@ -897,11 +910,10 @@ function matchesFilter(op){
  );
 }
 
-// Include image URLs in search results as well.
-
 function searchableText(op){
-
  return [
+  op.operationId,
+  op.mapLocationId,
   op.name,
   op.gang,
   op.location,
@@ -915,10 +927,7 @@ function searchableText(op){
  ].join(" ").toLowerCase();
 }
 
-// Build the searchable, expandable database.
-
 function renderDatabase(){
-
  const query = searchInput.value.trim().toLowerCase();
 
  const filtered = allOperations.filter(operation =>
@@ -927,14 +936,12 @@ function renderDatabase(){
  );
 
  if(!filtered.length){
-
   database.innerHTML = `
    <div class="empty-state">
     No operations match your search and filter.
     Try another keyword or choose All.
    </div>
   `;
-
   countLabel.textContent = "0 operations found";
   return;
  }
@@ -943,23 +950,18 @@ function renderDatabase(){
  const byGang = new Map();
 
  filtered.forEach(operation => {
-
   if(!byGang.has(operation.gang)){
-
    const group = {
     name:operation.gang,
     operations:[]
    };
-
    byGang.set(operation.gang,group);
    gangs.push(group);
   }
-
   byGang.get(operation.gang).operations.push(operation);
  });
 
  database.innerHTML = gangs.map((group,index) => {
-
   const open =
    gangOpenState[group.name] ??
    (index === 0 || query !== "" || activeFilter !== "all");
@@ -984,7 +986,6 @@ function renderDatabase(){
 
    </details>
   `;
-
  }).join("");
 
  countLabel.innerHTML = `
@@ -996,18 +997,13 @@ function renderDatabase(){
  `;
 
  database.querySelectorAll(".gang").forEach(group => {
-
   group.addEventListener("toggle",() => {
    gangOpenState[group.dataset.gang] = group.open;
   });
-
  });
 }
 
-// Fetch the latest published Google Sheets CSV.
-
 async function loadDatabase(){
-
  refreshButton.disabled = true;
  refreshButton.textContent = "Loading…";
 
@@ -1018,48 +1014,62 @@ async function loadDatabase(){
  `;
 
  try{
-
   const response = await fetch(
    CSV_URL + "&_=" + Date.now(),
    {cache:"no-store"}
   );
 
   if(!response.ok){
-   throw new Error(
-    `Google Sheets returned an error (${response.status}).`
-   );
+   throw new Error(`Google Sheets returned an error (${response.status}).`);
   }
 
   const csv = await response.text();
   const operations = readOperations(csv);
 
   if(!operations.length){
-   throw new Error(
-    "No operation rows were found. Check that the published CSV contains Illegal Operation names."
-   );
+   throw new Error("No operation rows were found. Check the published CSV.");
   }
 
   allOperations = operations;
 
+  const requestedOperation = allOperations.find(
+   operation =>
+    operation.operationId.toLowerCase() === requestedOperationId.toLowerCase()
+  );
+
+  if(requestedOperation){
+   searchInput.value = requestedOperation.operationId;
+  }
+
   renderDatabase();
 
-  updatedLabel.textContent =
-   "Data loaded: " + new Date().toLocaleString();
+  if(requestedOperation){
+   const target = document.getElementById("operation-" + requestedOperation.operationId);
+   if(target){
+    const gang = target.closest(".gang");
+    if(gang) gang.open = true;
+    target.open = true;
+    requestAnimationFrame(() => {
+     target.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+     });
+    });
+   }
+  }
+
+  updatedLabel.textContent = "Data loaded: " + new Date().toLocaleString();
 
  }catch(error){
-
   console.error(error);
 
   database.innerHTML = `
    <div class="error-state">
     <strong>We couldn't load the Illegal Operations database.</strong>
-
     Please check your internet connection or confirm that the
     Google Sheet is still published to the web as a CSV.
     Then try Refresh database.
-
     <br><br>
-
     <span>${escapeHTML(error.message || "Unknown loading error")}</span>
    </div>
   `;
@@ -1068,40 +1078,25 @@ async function loadDatabase(){
   updatedLabel.textContent = "";
 
  }finally{
-
   refreshButton.disabled = false;
   refreshButton.textContent = "↻ Refresh database";
-
  }
 }
 
-// Search as the visitor types.
-
 searchInput.addEventListener("input",renderDatabase);
-
-// Manually refresh the spreadsheet data.
-
 refreshButton.addEventListener("click",loadDatabase);
 
-// Filter buttons.
-
 filters.addEventListener("click",event => {
-
  const button = event.target.closest("[data-filter]");
-
  if(!button) return;
 
  activeFilter = button.dataset.filter;
-
  filters.querySelectorAll(".filter-button").forEach(item => {
   item.classList.toggle("active",item === button);
  });
 
  renderDatabase();
-
 });
-
-// Initial database load.
 
 loadDatabase();
 
