@@ -1,8 +1,7 @@
-
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="The Guac Gaming GTA VI Hub: A Long Road, completion resources, missions and guides.">
+<meta name="description" content="The Guac Gaming GTA VI Hub: A Long Road, interactive map, completion resources, missions and guides.">
 <title>Grand Theft Auto VI | Guac Gaming</title>
 <style>
 :root{--bg:#101015;--panel:#1c1824;--panel2:#282033;--purple:#8c65bd;--pink:#ff79ae;--pinklight:#ffacd0;--gold:#e0ae43;--white:#f7f4fa;--muted:#b9b0c3;--border:#44334e;--green:#55b85c;--red:#ed4b4b}
@@ -10,33 +9,93 @@
 .site-header,footer{background:#09090d;border-bottom:1px solid #302638;padding:14px 6%}.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.brand-logo{width:190px;max-height:65px;object-fit:contain;object-position:left}.back-link,footer a{color:var(--pinklight);font-weight:bold;font-size:14px}
 .hero{max-width:1100px;margin:auto;padding:55px 24px;text-align:center;border-bottom:3px solid var(--pink)}.game-logo{display:block;width:min(100%,470px);max-height:340px;object-fit:contain;margin:0 auto 20px}.eyebrow{color:var(--pink);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,49px);line-height:1.15;margin:12px 0}.hero h1 span,.featured h3 span{color:var(--pink)}.hero p{color:var(--muted);max-width:680px;margin:auto;font-size:17px}
 main{max-width:1100px;margin:auto;padding:45px 24px 70px}.section{margin-bottom:58px;scroll-margin-top:25px}.section-heading{margin-bottom:22px}.section-heading h2{font-size:29px;margin:4px 0}.section-heading p{color:var(--muted);max-width:760px}
-.featured{background:radial-gradient(ellipse at 100% 0%,#623b76 0%,transparent 58%),linear-gradient(145deg,#302044,#1c1824 78%);border:1px solid #76508a;border-top:4px solid var(--pink);border-radius:13px;padding:28px}.featured h3{font-size:30px;margin:7px 0}.featured-intro{color:#ded3e5;max-width:780px;margin-bottom:22px}.completion-total{background:#0a081075;border:1px solid #62456f;border-radius:10px;padding:17px;margin-bottom:20px;text-align:center}.total-number{color:var(--pink);font-size:34px;font-weight:900;line-height:1.2}.completion-total p{color:var(--muted);font-size:13px}
-.completion-layout{display:grid;grid-template-columns:minmax(260px,.95fr) minmax(0,1.25fr);gap:22px;align-items:start}.chart-wrap{background:#0a081061;border:1px solid #55405f;border-radius:12px;padding:12px;display:flex;justify-content:center}.chart{width:100%;max-width:390px;height:auto}.chart-segment{cursor:pointer;stroke:#211827;stroke-width:1.5;transition:filter .15s}.chart-segment:hover,.chart-segment:focus{filter:brightness(1.25);outline:none}.chart-segment.selected{stroke:white;stroke-width:3}.chart-center{fill:var(--white);font-size:25px;font-weight:900;text-anchor:middle}.chart-center-sub{fill:var(--muted);font-size:10px;text-anchor:middle;letter-spacing:1px}
-.chart-legend{display:flex;flex-wrap:wrap;gap:9px 14px;justify-content:center;margin-top:12px}.legend-item{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.legend-dot{width:9px;height:9px;border-radius:50%}
-.detail-panel{background:#0a081061;border:1px solid #55405f;border-radius:12px;padding:18px}.detail-heading{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.detail-heading h4{font-size:20px}.detail-heading p,.requirement small{font-size:12px;color:var(--muted)}.detail-total{color:var(--pink);font-weight:900;font-size:22px}.requirement-list{display:grid;gap:8px}.requirement{width:100%;text-align:left;background:var(--panel2);border:1px solid #493852;border-radius:8px;padding:11px 12px;color:var(--white);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font:inherit}.requirement:hover,.requirement:focus-visible{border-color:var(--pink);background:#33273e;outline:none}.requirement strong{display:block;font-size:13px;line-height:1.35}.requirement small{display:block;margin-top:2px}.requirement .weight{color:var(--pinklight);font-weight:bold;font-size:13px;white-space:nowrap}.requirement.primary-link{border-color:var(--purple)}.requirement-note{color:var(--muted);font-size:11px;margin-top:12px}
+
+/* Direct Map Banner */
+.map-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(125deg,#2b1f3b,#191522 72%);border:1px solid #76508a;border-left:4px solid var(--gold);border-radius:12px;padding:20px 24px;margin-bottom:24px;transition:.2s}
+.map-banner:hover{border-color:var(--pink);transform:translateY(-2px)}
+.map-banner h3{font-size:22px;margin:4px 0}
+.map-banner p{color:var(--muted);font-size:14px;max-width:640px}
+.map-cta{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--pink);color:var(--pinklight);font-weight:bold;font-size:14px;padding:11px 18px;border-radius:9px;white-space:nowrap;transition:.15s}
+.map-banner:hover .map-cta{background:#492b43;color:var(--white)}
+
+.featured{background:radial-gradient(ellipse at 100% 0%,#623b76 0%,transparent 58%),linear-gradient(145deg,#302044,#1c1824 78%);border:1px solid #76508a;border-top:4px solid var(--pink);border-radius:13px;padding:28px}.featured h3{font-size:26px;margin:6px 0}.featured-intro{color:#ded3e5;max-width:780px;margin-bottom:20px}.completion-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#0a081075;border:1px solid #62456f;border-radius:10px;padding:14px 18px;margin-bottom:20px}.completion-summary strong{color:var(--pink);font-size:22px;font-weight:900}.completion-summary span{color:var(--muted);font-size:13px}
+.completion-layout{display:grid;grid-template-columns:minmax(260px,.95fr) minmax(0,1.25fr);gap:22px;align-items:start}.chart-wrap{background:#0a081061;border:1px solid #55405f;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center}.chart{width:100%;max-width:390px;height:auto}.chart-segment{cursor:pointer;stroke:#211827;stroke-width:1.5;transition:filter .15s}.chart-segment:hover,.chart-segment:focus{filter:brightness(1.25);outline:none}.chart-segment.selected{stroke:white;stroke-width:3}.chart-center{fill:var(--white);font-size:25px;font-weight:900;text-anchor:middle}.chart-center-sub{fill:var(--muted);font-size:10px;text-anchor:middle;letter-spacing:1px}
+.chart-readout{margin-top:8px;min-height:20px;font-size:12px;color:var(--pinklight);text-align:center}
+.chart-legend{display:flex;flex-wrap:wrap;gap:9px 14px;justify-content:center;margin-top:10px}.legend-item{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.legend-dot{width:9px;height:9px;border-radius:50%}
+.detail-panel{background:#0a081061;border:1px solid #55405f;border-radius:12px;padding:18px}.detail-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.detail-heading h4{font-size:20px}.detail-heading p,.requirement small{font-size:12px;color:var(--muted)}.detail-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.detail-total{color:var(--pink);font-weight:900;font-size:22px}.reset-btn{background:var(--panel2);border:1px solid var(--border);color:var(--pinklight);font-size:11px;font-weight:bold;padding:5px 10px;border-radius:6px;cursor:pointer}.reset-btn:hover{border-color:var(--pink)}.requirement-list{display:grid;gap:8px}.requirement{width:100%;text-align:left;background:var(--panel2);border:1px solid #493852;border-radius:8px;padding:11px 12px;color:var(--white);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font:inherit}.requirement:hover,.requirement:focus-visible{border-color:var(--pink);background:#33273e;outline:none}.requirement strong{display:block;font-size:13px;line-height:1.35}.requirement small{display:block;margin-top:2px}.requirement .weight{color:var(--pinklight);font-weight:bold;font-size:13px;white-space:nowrap}.requirement.primary-link{border-color:var(--purple)}.requirement.active-item{border-color:var(--white);background:#3a2b4a}.requirement-note{color:var(--muted);font-size:11px;margin-top:12px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:24px;transition:.2s;min-height:185px;display:flex;flex-direction:column;align-items:flex-start}.card:hover{border-color:var(--pink);transform:translateY(-3px)}.number{color:var(--pink);font-size:12px;font-weight:bold;letter-spacing:2px}.card h3{font-size:21px;line-height:1.3;margin:7px 0}.card p{color:var(--muted);font-size:14px;margin-bottom:15px}.card-link{color:var(--pinklight);font-weight:bold;font-size:13px;margin-top:auto}.coming-soon{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-top:auto}
 .trophy-card,.info-panel{background:linear-gradient(120deg,#211a2c,#17151d);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:11px;padding:23px}.trophy-card{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.trophy-card h3{font-size:21px;margin:3px 0}.trophy-card p,.info-panel p{color:var(--muted);font-size:14px;max-width:720px}.trophy-card .coming-soon{margin:0}.info-panel{border-left-color:var(--purple)}.info-panel h3{margin-bottom:7px}
 footer{border-top:1px solid #302638;border-bottom:0;text-align:center;color:var(--muted);font-size:13px;padding:28px 20px}.footer-brand{font-weight:900;font-size:18px;letter-spacing:1px;margin-bottom:5px}.guac{color:var(--green)}.gaming{color:var(--red)}
-@media(max-width:760px){.completion-layout{grid-template-columns:1fr}.chart-wrap{max-width:480px;margin:auto;width:100%}}@media(max-width:650px){.brand-logo{width:155px}.hero{padding-top:40px}.game-logo{max-height:270px}.cards{grid-template-columns:1fr}.section-heading h2{font-size:25px}.featured{padding:20px}.featured h3{font-size:26px}}
+@media(max-width:760px){.completion-layout{grid-template-columns:1fr}.chart-wrap{max-width:480px;margin:auto;width:100%}}@media(max-width:650px){.brand-logo{width:155px}.hero{padding-top:40px}.game-logo{max-height:270px}.cards{grid-template-columns:1fr}.section-heading h2{font-size:25px}.featured{padding:20px}.featured h3{font-size:24px}.map-cta{width:100%;justify-content:center}}
 </style></head><body>
 <header class="site-header"><nav class="nav"><a href="index.html" aria-label="Guac Gaming Home"><img src="full logo with transparent background.png" alt="Guac Gaming" class="brand-logo"></a><a href="index.html" class="back-link">← Back to Home</a></nav></header>
-<section class="hero"><img src="gta6-logo.webp.WEBP" alt="Grand Theft Auto VI logo" class="game-logo"><div class="eyebrow">Guac Gaming Presents</div><h1>The <span>GTA VI</span> Hub</h1><p>Your destination for 100% completion, mission information, trophies and everything you need to get the most out of Grand Theft Auto VI.</p></section>
+<section class="hero"><img src="gta6-logo.webp.WEBP" alt="Grand Theft Auto VI logo" class="game-logo"><div class="eyebrow">Guac Gaming Presents</div><h1>The <span>GTA VI</span> Hub</h1><p>Your destination for 100% completion, interactive map tools, mission guides and trophies across Leonida.</p></section>
 <main>
-<section class="section" id="completion"><div class="section-heading"><div class="eyebrow">The 100% Completion Project</div><h2>A Long Road</h2><p>Every mission. Every requirement. Everything. Follow the complete breakdown of what it takes to reach 100% completion in GTA VI.</p></div>
-<div class="featured"><h3><span>100% Completion</span></h3><p class="featured-intro">Explore the three major completion categories and select any requirement to find its related guide or database.</p>
-<div class="completion-total"><div class="eyebrow">Total Completion</div><div class="total-number">100%</div><p>Three categories make up the completion requirements.</p></div>
-<div class="completion-layout"><div><div class="chart-wrap"><svg id="completionChart" class="chart" viewBox="0 0 400 400" role="img" aria-label="Interactive nested doughnut chart"><circle cx="200" cy="200" r="154" fill="none" stroke="#49384f" stroke-width="38"/><circle cx="200" cy="200" r="105" fill="none" stroke="#49384f" stroke-width="38"/><text x="200" y="194" class="chart-center">100%</text><text x="200" y="215" class="chart-center-sub">COMPLETION</text></svg></div>
-<div class="chart-legend"><span class="legend-item"><i class="legend-dot" style="background:#ff79ae"></i>Story & Tasks</span><span class="legend-item"><i class="legend-dot" style="background:#9b78d0"></i>Exploration</span><span class="legend-item"><i class="legend-dot" style="background:#55b8b0"></i>Discovery</span></div></div>
-<div class="detail-panel" aria-live="polite"><div class="detail-heading"><div><h4 id="detailTitle">Story & Tasks</h4><p id="detailDescription">Select a requirement to explore its resource.</p></div><div class="detail-total" id="detailTotal">77%</div></div><div class="requirement-list" id="requirementList"></div><p class="requirement-note">Select a row to open its resource when available. Other guides and databases will be added as they are developed.</p></div></div>
-<p class="requirement-note">The percentage weights shown reflect the completion breakdown currently being documented for this guide. Use the in-game Progress menu as your final reference.</p></div></section>
+<section class="section" id="completion">
+  <div class="section-heading">
+    <div class="eyebrow">Trophy &amp; Achievement Guide</div>
+    <h2>A Long Road</h2>
+    <p>Every mission, task, collectible and discovery required for 100% game completion in GTA VI.</p>
+  </div>
+
+  <a class="map-banner" href="gta6map.html">
+    <div>
+      <div class="eyebrow" style="color:var(--gold)">Interactive Map</div>
+      <h3>Leonida Exploration Map</h3>
+      <p>Browse verified Guac Gaming markers—including all 40 Illegal Operations with safe codes and valuables—alongside community layers.</p>
+    </div>
+    <span class="map-cta">Open Interactive Map →</span>
+  </a>
+
+  <div class="featured">
+    <h3><span>Checklist</span> Breakdown</h3>
+    <p class="featured-intro">Click the inner ring to switch categories, or select any outer slice or row to jump to its guide.</p>
+    <div class="completion-summary">
+      <div><strong>100%</strong> <span>Total Target</span></div>
+      <span>Story &amp; Tasks (77%) · Exploration &amp; Activities (20%) · Discovery (3%)</span>
+    </div>
+    <div class="completion-layout">
+      <div>
+        <div class="chart-wrap">
+          <svg id="completionChart" class="chart" viewBox="0 0 400 400" role="img" aria-label="Interactive nested doughnut chart">
+            <circle cx="200" cy="200" r="154" fill="none" stroke="#49384f" stroke-width="38"/>
+            <circle cx="200" cy="200" r="105" fill="none" stroke="#49384f" stroke-width="38"/>
+            <text x="200" y="194" class="chart-center">100%</text>
+            <text x="200" y="215" class="chart-center-sub">A LONG ROAD</text>
+          </svg>
+          <div class="chart-readout" id="chartReadout">Hover or select a slice to inspect</div>
+          <div class="chart-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#ff79ae"></i>Story &amp; Tasks</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#9b78d0"></i>Exploration &amp; Activities</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#55b8b0"></i>Discovery</span>
+          </div>
+        </div>
+      </div>
+      <div class="detail-panel" aria-live="polite">
+        <div class="detail-heading">
+          <div>
+            <h4 id="detailTitle">Story &amp; Tasks</h4>
+            <p id="detailDescription">Select a requirement to explore its resource.</p>
+          </div>
+          <div class="detail-meta">
+            <button type="button" class="reset-btn" id="resetSliceBtn" hidden>Reset Slice</button>
+            <div class="detail-total" id="detailTotal">77%</div>
+          </div>
+        </div>
+        <div class="requirement-list" id="requirementList"></div>
+        <p class="requirement-note">Highlighted borders indicate live guides. Use the in-game Progress menu as your final reference.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="section" id="guides"><div class="section-heading"><div class="eyebrow">Explore More</div><h2>GTA VI Guides</h2><p>Helpful resources, discoveries and video guides for your journey through Leonida.</p></div>
 <div class="cards">
-<article class="card"><div class="number">01 / GET STARTED</div><h3>Money, Tips & Beginner Guides</h3><p>Money-making information, useful tips, game mechanics and helpful advice for getting started.</p><span class="coming-soon">Coming Soon</span></article>
-<article class="card"><div class="number">02 / DISCOVER</div><h3>Secrets & Collectibles</h3><p>Find hidden discoveries, collectible locations and interesting secrets throughout the game.</p><span class="coming-soon">Coming Soon</span></article>
-<article class="card"><div class="number">03 / STORY DETAILS</div><h3>Jason & Lucia: Relationship & Dialogue Differences</h3><p>Explore story dialogue variations and the differences that emerge as Jason and Lucia's relationship changes.</p><span class="coming-soon">Video Guides in Progress</span></article>
+<article class="card"><div class="number">01 / GET STARTED</div><h3>Money, Tips &amp; Beginner Guides</h3><p>Money-making information, useful tips, game mechanics and helpful advice for getting started.</p><span class="coming-soon">Coming Soon</span></article>
+<a class="card" href="gta6map.html"><div class="number">02 / MAP &amp; DISCOVER</div><h3>Interactive Map &amp; Collectibles</h3><p>Explore Leonida markers, safe codes, illegal operations and collectible locations as databases expand.</p><span class="card-link">Open Interactive Map →</span></a>
+<article class="card"><div class="number">03 / WHAT IF</div><h3>What If? | Alternate Paths</h3><p>Non-canon storylines, rocky Jason &amp; Lucia relationship arcs and alternate chapter choices—for players curious what could have been.</p><span class="coming-soon">Video Guides in Progress</span></article>
 <a class="card" href="https://www.youtube.com/@guacgaming" target="_blank" rel="noopener noreferrer"><div class="number">04 / WATCH</div><h3>GuacGaming YouTube</h3><p>Watch mission coverage, guides, discoveries and more from the GuacGaming channel.</p><span class="card-link">Visit the YouTube Channel →</span></a>
 </div></section>
-<section class="section" id="trophies"><div class="section-heading"><div class="eyebrow">Earn Everything</div><h2>Trophies & Achievements</h2><p>For players working toward every trophy and achievement.</p></div>
+<section class="section" id="trophies"><div class="section-heading"><div class="eyebrow">Earn Everything</div><h2>Trophies &amp; Achievements</h2><p>For players working toward every trophy and achievement.</p></div>
 <article class="trophy-card"><div><div class="number">PLATINUM ROADMAP</div><h3>GTA VI Platinum Trophy Roadmap</h3><p>A step-by-step roadmap covering trophy requirements, missables, important progression considerations and the path toward Platinum.</p></div><span class="coming-soon">Coming Soon</span></article></section>
 <section class="section"><div class="info-panel"><h3>Play Smarter. Complete Everything.</h3><p>Follow GuacGaming for mission information, completion resources and more.</p></div></section>
 </main><footer><div class="footer-brand"><span class="guac">GUAC</span><span class="gaming"> GAMING</span></div><p><a href="index.html">Return to Guac Gaming Home</a></p><p>Grand Theft Auto VI is a trademark of Rockstar Games.</p></footer>
@@ -45,19 +104,20 @@ const categories=[
 {id:"story",name:"Story & Tasks",weight:77,color:"#ff79ae",description:"Main story progression and required optional tasks.",items:[
 {name:"Main Story Completion",weight:50,detail:"91 Missions",href:"gta6missions.html"},
 {name:"Optional Missions / Tasks",weight:6,detail:"100 Tasks"},
-{name:"Illegal Operations",weight:3,detail:"39 / 39",href:"gta6illegaloperations.html"},
+{name:"Illegal Operations",weight:3,detail:"39 / 40",href:"gta6illegaloperations.html"},
 {name:"Bank Jobs / Robberies",weight:2,detail:"22 / 22"},{name:"Payday Loan Jobs",weight:2,detail:"7 / 7"},{name:"Smash 'n' Grabs",weight:2,detail:"34 / 35"},{name:"Stick Ups",weight:2,detail:"50 / 91 stores"},{name:"Vaults Hit",weight:2,detail:"8 / 8"},{name:"Narcotics Fenced",weight:2,detail:"$100,000"},{name:"Jewelry Fenced",weight:2,detail:"$100,000"},{name:"Marked Bills Fenced",weight:2,detail:"$250,000"},{name:"Vehicles Fenced",weight:2,detail:"$200,000"}]},
 {id:"exploration",name:"Exploration & Activities",weight:20,color:"#9b78d0",description:"Collectibles, activities, challenges and exploration.",items:[
 ["Kenton Sets","5 / 7"],["Collectible Card Sets","15 / 18"],["WAiNK Locations Scanned","100"],["Underwater Discoveries","33 / 33"],["Magazines, Books & Comics","30 / 34"],["Meditation Spots","15 / 18"],["Cocaine Flamingos Destroyed","100 / 125"],["Unique Playlists","2 / 2"],["Discovered Styles","70 / 79"],["Unique Races Won","30 / 40"],["Race Challenge Gold Medals","10 / 13"],["Shooting Range Gold Medals","42 / 42"],["Video / Arcade Games Launched","4 / 4"],["Pool Opponents Defeated","5 / 7"],["Mini Golf Locations Played","2 / 3"],["Basketball Hoops","90 / 100"],["Top Fun Drone Time Trials","42 / 42"],["Stunts","300 / 397"],["Challenges","70 / 80"],["Bret's Target Decks","15 / 15"]].map(x=>({name:x[0],weight:1,detail:x[1]}))},
 {id:"discovery",name:"Discovery",weight:3,color:"#55b8b0",description:"Discover and study vehicles, weapons and animal species.",items:[{name:"Base Model Vehicles Scanned",weight:1,detail:"200 / 277"},{name:"Standard Issue Weapons Found",weight:1,detail:"50 / 66"},{name:"Animal Species Studied",weight:1,detail:"100 / 255"}]}];
-const svgNS="http://www.w3.org/2000/svg",chart=document.getElementById("completionChart"),list=document.getElementById("requirementList");let selectedCategory=0,selectedItem=null;
+const svgNS="http://www.w3.org/2000/svg",chart=document.getElementById("completionChart"),list=document.getElementById("requirementList"),readout=document.getElementById("chartReadout"),resetSliceBtn=document.getElementById("resetSliceBtn");let selectedCategory=0,selectedItem=null;
 function polar(cx,cy,r,a){const t=(a-90)*Math.PI/180;return{x:cx+r*Math.cos(t),y:cy+r*Math.sin(t)}}
 function arcPath(ro,ri,start,end){const a=polar(200,200,ro,start),b=polar(200,200,ro,end),c=polar(200,200,ri,end),d=polar(200,200,ri,start),large=end-start>180?1:0;return`M ${a.x} ${a.y} A ${ro} ${ro} 0 ${large} 1 ${b.x} ${b.y} L ${c.x} ${c.y} A ${ri} ${ri} 0 ${large} 0 ${d.x} ${d.y} Z`}
 function shade(cat,i){const palettes={story:["#ff79ae","#f06a9f","#e65d91","#d95286","#ff91b9","#c94b80","#f5a0c1","#d76c9c","#b94d80","#ed86ad","#c45d8e","#f2b0ca"],exploration:["#9b78d0","#8966bf","#aa8bd9","#7955b0","#b39ae0","#8c70c2","#c0a5e6","#7550a8","#a084cf","#9274c6","#b69bdf","#8060b7","#c6b0e8","#9879ce","#7050a0","#ad91d8","#8868ba","#c1a7e3","#7958ae","#a78bd5"],discovery:["#55b8b0","#449e9a","#70c9bf"]};return palettes[cat][i]}
-function addArc(d,fill,kind,index,label){const el=document.createElementNS(svgNS,"path");el.setAttribute("d",d);el.setAttribute("fill",fill);el.setAttribute("class","chart-segment");el.setAttribute("tabindex","0");el.setAttribute("role","button");el.setAttribute("aria-label",label);el.addEventListener("click",()=>kind==="category"?selectCategory(index):selectItem(index[0],index[1]));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});chart.appendChild(el);return el}
-function renderChart(){chart.querySelectorAll(".chart-segment").forEach(e=>e.remove());let angle=0;categories.forEach((cat,ci)=>{let end=angle+cat.weight*3.6;let a=addArc(arcPath(126,84,angle+.6,end-.6),cat.color,"category",ci,`${cat.name}, ${cat.weight}%`);if(ci===selectedCategory)a.classList.add("selected");let ia=angle;cat.items.forEach((it,ii)=>{let ie=ia+it.weight*3.6;let b=addArc(arcPath(177,139,ia+.15,ie-.15),shade(cat.id,ii),"item",[ci,ii],`${it.name}, ${it.weight}%`);if(ci===selectedCategory&&ii===selectedItem)b.classList.add("selected");ia=ie});angle=end})}
+function addArc(d,fill,kind,index,label,readoutText){const el=document.createElementNS(svgNS,"path");el.setAttribute("d",d);el.setAttribute("fill",fill);el.setAttribute("class","chart-segment");el.setAttribute("tabindex","0");el.setAttribute("role","button");el.setAttribute("aria-label",label);el.addEventListener("mouseenter",()=>{readout.textContent=readoutText});el.addEventListener("mouseleave",()=>{readout.textContent="Hover or select a slice to inspect"});el.addEventListener("click",()=>kind==="category"?selectCategory(index):selectItem(index[0],index[1]));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});chart.appendChild(el);return el}
+function renderChart(){chart.querySelectorAll(".chart-segment").forEach(e=>e.remove());let angle=0;categories.forEach((cat,ci)=>{let end=angle+cat.weight*3.6;let a=addArc(arcPath(126,84,angle+.6,end-.6),cat.color,"category",ci,`${cat.name}, ${cat.weight}%`,`${cat.name} · ${cat.weight}%`);if(ci===selectedCategory)a.classList.add("selected");let ia=angle;cat.items.forEach((it,ii)=>{let ie=ia+it.weight*3.6;let b=addArc(arcPath(177,139,ia+.15,ie-.15),shade(cat.id,ii),"item",[ci,ii],`${it.name}, ${it.weight}%`,`${it.name} (${it.detail || "Requirement"}) · ${it.weight}%`);if(ci===selectedCategory&&ii===selectedItem)b.classList.add("selected");ia=ie});angle=end})}
 function selectCategory(ci){selectedCategory=ci;selectedItem=null;renderChart();renderDetails()}
 function selectItem(ci,ii){selectedCategory=ci;selectedItem=ii;renderChart();renderDetails()}
-function renderDetails(){const cat=categories[selectedCategory];document.getElementById("detailTitle").textContent=cat.name;document.getElementById("detailDescription").textContent=cat.description;document.getElementById("detailTotal").textContent=cat.weight+"%";list.innerHTML="";cat.items.forEach((it,ii)=>{const b=document.createElement("button");b.type="button";b.className="requirement"+(it.href?" primary-link":"");b.innerHTML=`<span><strong>${it.name}</strong><small>${it.detail||"Completion requirement"}</small></span><span class="weight">${it.weight}%</span>`;b.addEventListener("click",()=>{if(it.href)location.href=it.href;else selectItem(selectedCategory,ii)});if(selectedItem===ii)b.style.borderColor="#fff";list.appendChild(b)})}
+function renderDetails(){const cat=categories[selectedCategory];const item=selectedItem!==null?cat.items[selectedItem]:null;document.getElementById("detailTitle").textContent=item?item.name:cat.name;document.getElementById("detailDescription").textContent=item?(item.href?`${cat.name} — click to open guide.`:`${cat.name} completion requirement.`):cat.description;document.getElementById("detailTotal").textContent=(item?item.weight:cat.weight)+"%";resetSliceBtn.hidden=item===null;list.innerHTML="";cat.items.forEach((it,ii)=>{const b=document.createElement("button");b.type="button";b.className="requirement"+(it.href?" primary-link":"")+(selectedItem===ii?" active-item":"");const meta=it.detail?`${it.detail}${it.href?" · Guide ready":""}`:(it.href?"Guide ready":"Completion requirement");b.innerHTML=`<span><strong>${it.name}</strong><small>${meta}</small></span><span class="weight">${it.weight}%</span>`;b.addEventListener("click",()=>{if(it.href)location.href=it.href;else selectItem(selectedCategory,ii)});list.appendChild(b)})}
+resetSliceBtn.addEventListener("click",()=>selectCategory(selectedCategory));
 renderChart();renderDetails();
 </script></body></html>
