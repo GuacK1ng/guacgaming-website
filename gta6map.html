@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#101015">
   <title>GTA VI Interactive Map | Guac Gaming</title>
   <meta name="description" content="Explore the Guac Gaming GTA VI interactive map of Leonida.">
-
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <style>
@@ -103,6 +102,7 @@
       border-radius: 16px;
       padding: 12px;
       box-shadow: 0 10px 35px #0006;
+      min-width: 0;
     }
 
     .map-toolbar {
@@ -137,9 +137,7 @@
       cursor: pointer;
     }
 
-    button:hover {
-      background: var(--purple);
-    }
+    button:hover { background: var(--purple); }
 
     #map {
       width: 100%;
@@ -174,9 +172,7 @@
       color: #ddd !important;
     }
 
-    .leaflet-control-attribution a {
-      color: var(--pinklight) !important;
-    }
+    .leaflet-control-attribution a { color: var(--pinklight) !important; }
 
     footer {
       text-align: center;
@@ -195,23 +191,202 @@
       .header-inner { justify-content: center; }
       .back-link { width: 100%; text-align: center; }
       .map-panel { padding: 8px; }
-      .map-toolbar { justify-content: center; }
-      .controls { justify-content: center; }
+      .map-toolbar, .controls { justify-content: center; }
       #map { height: 65vh; min-height: 380px; }
+    }
+
+    /* GUAC GAMING MAP SIDEBAR */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .map-sidebar {
+      background: #1c1824;
+      border: 1px solid #493858;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+      color: #f4edf8;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px;
+      background: #282033;
+      border-bottom: 1px solid #493858;
+    }
+
+    .sidebar-eyebrow {
+      color: #ff79ae;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .sidebar-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    #sidebarToggle {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border-radius: 8px;
+      border: 1px solid #72558d;
+      background: #34283f;
+      color: #ffacd0;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .sidebar-content { padding: 14px; }
+
+    .sidebar-intro {
+      color: #bcb1c6;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+
+    .legend-section {
+      padding: 12px 0;
+      border-bottom: 1px solid #393043;
+    }
+
+    .legend-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .legend-heading input {
+      accent-color: #ff79ae;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 0 0 26px;
+      color: #bcb1c6;
+      font-size: 11px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .legend-item input {
+      accent-color: #ff79ae;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 16px;
+      color: #9d91a8;
+      font-size: 10px;
+    }
+
+    .sidebar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #55b85c;
+      box-shadow: 0 0 7px #55b85c;
+    }
+
+    /* Collapsed sidebar */
+    .map-layout.sidebar-collapsed {
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .sidebar-collapsed .sidebar-header {
+      justify-content: center;
+      padding: 14px 8px;
+    }
+
+    .sidebar-collapsed .sidebar-header > div,
+    .sidebar-collapsed .sidebar-content { display: none; }
+
+    /* Smaller screens */
+    @media (max-width: 850px) {
+      .map-layout,
+      .map-layout.sidebar-collapsed { grid-template-columns: 1fr; }
+
+      .sidebar-collapsed .sidebar-header { justify-content: space-between; }
+      .sidebar-collapsed .sidebar-header > div { display: block; }
+    }
+
+    /* GuacGaming collectible markers */
+    .leaflet-div-icon.guac-marker-container {
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .guac-map-marker {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #101015;
+      border: 2px solid #ff79ae;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .flamingo-marker span {
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .guac-map-marker.is-selected {
+      transform: scale(1.2);
+      border-color: #ffacd0;
+      box-shadow:
+        0 0 0 3px rgba(255, 121, 174, 0.25),
+        0 0 14px rgba(255, 121, 174, 0.9);
+      z-index: 1000;
     }
   </style>
 </head>
 
 <body>
-
 <header>
   <div class="header-inner">
     <a href="index.html" aria-label="Guac Gaming home">
-      <img
-        class="logo"
-        src="full logo with transparent background.png"
-        alt="Guac Gaming"
-      >
+      <img class="logo" src="full logo with transparent background.png" alt="Guac Gaming">
     </a>
     <a class="back-link" href="index.html">← Back to GTA VI Hub</a>
   </div>
@@ -227,22 +402,105 @@
     </p>
   </section>
 
-  <section class="map-panel">
-    <div class="map-toolbar">
-      <div class="map-label">LEONIDA • YANIS V18 MAP</div>
-      <div class="controls">
-        <button id="zoomIn" type="button">＋ Zoom In</button>
-        <button id="zoomOut" type="button">− Zoom Out</button>
-        <button id="resetMap" type="button">Reset View</button>
+  <section class="map-layout">
+    <aside class="map-sidebar" id="mapSidebar">
+      <div class="sidebar-header">
+        <div>
+          <div class="sidebar-eyebrow">GUAC GAMING</div>
+          <h2>Map Legend</h2>
+        </div>
+        <button id="sidebarToggle" type="button" aria-label="Collapse map legend" aria-expanded="true">−</button>
       </div>
-    </div>
 
-    <div id="map" aria-label="Interactive GTA VI map"></div>
+      <div class="sidebar-content" id="sidebarContent">
+        <p class="sidebar-intro">
+          Choose what appears on the map. Turn categories on or off
+          to keep your Leonida map organized.
+        </p>
 
-    <div class="map-note">
-      Use your mouse, trackpad, or fingers to move around and zoom.
-      Map discoveries and curated locations will be added in future updates.
-    </div>
+        <!-- GENERAL LOCATIONS -->
+        <div class="legend-section">
+          <label class="legend-heading">
+            <input type="checkbox" id="generalToggle" checked>
+            <span>General Locations</span>
+          </label>
+          <div class="legend-items">
+            <label class="legend-item"><input type="checkbox" data-group="general" data-layer="convenience" checked><span>Convenience Stores</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="general" data-layer="gas" checked><span>Gas Stations</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="general" data-layer="bars" checked><span>Bars</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="general" data-layer="towatm" checked><span>Towable ATMs</span></label>
+          </div>
+        </div>
+
+        <!-- ILLEGAL OPERATIONS -->
+        <div class="legend-section">
+          <label class="legend-heading">
+            <input type="checkbox" id="illegalToggle" checked>
+            <span>Illegal Operations</span>
+          </label>
+        </div>
+
+        <!-- COLLECTIBLES -->
+        <div class="legend-section">
+          <label class="legend-heading">
+            <input type="checkbox" id="collectiblesToggle">
+            <span>Collectibles</span>
+          </label>
+          <div class="legend-items">
+            <label class="legend-item"><input type="checkbox" data-group="collectibles" data-layer="books"><span>Books, Magazines and Comics</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="collectibles" data-layer="cards"><span>Cards</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="collectibles" data-layer="flamingos"><span>Flamingos</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="collectibles" data-layer="underwater"><span>Underwater Discoveries</span></label>
+          </div>
+        </div>
+
+        <!-- ACTIVITIES & CHALLENGES -->
+        <div class="legend-section">
+          <label class="legend-heading">
+            <input type="checkbox" id="activitiesToggle">
+            <span>Activities & Challenges</span>
+          </label>
+          <div class="legend-items">
+            <label class="legend-item"><input type="checkbox" data-group="activities" data-layer="hoops"><span>Basketball Hoops</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="activities" data-layer="meditation"><span>Meditation Spots</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="activities" data-layer="stunts"><span>Unique Stunts</span></label>
+          </div>
+        </div>
+
+        <!-- DISCOVERIES & SECRETS -->
+        <div class="legend-section">
+          <label class="legend-heading">
+            <input type="checkbox" id="discoveriesToggle">
+            <span>Discoveries & Secrets</span>
+          </label>
+          <div class="legend-items">
+            <label class="legend-item"><input type="checkbox" data-group="discoveries" data-layer="stylemags"><span>Style Magazines</span></label>
+            <label class="legend-item"><input type="checkbox" data-group="discoveries" data-layer="tattoomags"><span>Tattoo Magazines</span></label>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="sidebar-dot"></span>
+          GuacGaming curated map
+        </div>
+      </div>
+    </aside>
+
+    <section class="map-panel">
+      <div class="map-toolbar">
+        <div class="map-label">LEONIDA • OPEN GTA VI MAP</div>
+        <div class="controls">
+          <button id="zoomIn" type="button">＋ Zoom In</button>
+          <button id="zoomOut" type="button">− Zoom Out</button>
+          <button id="resetMap" type="button">Reset View</button>
+        </div>
+      </div>
+      <div id="map" aria-label="Interactive GTA VI map"></div>
+      <div class="map-note">
+        Use your mouse, trackpad, or fingers to move around and zoom.
+        Map discoveries and curated locations will be added in future updates.
+      </div>
+    </section>
   </section>
 </main>
 
@@ -250,85 +508,618 @@
   <span class="green">GUAC</span><span class="red"> GAMING</span>
   <p>GTA VI Interactive Map</p>
   <p>
-    Map tiles:
-    <a href="https://map.gtadb.org" target="_blank" rel="noopener">
-      GTADB and contributors
-    </a>
+    Base Map:
+    <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">GTADB and contributors</a>
     • Licensed under
-    <a href="https://creativecommons.org/licenses/by/4.0/"
-       target="_blank" rel="noopener">CC BY 4.0</a>
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
   </p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/mutsuyuki/Leaflet.SmoothWheelZoom@master/SmoothWheelZoom.js"></script>
 
 <script>
-  // Map tiles are 256 x 256 pixels.
-  // GTADB filenames use the format zoom,y,x.jpg.
+  const BASE = "https://gta6.fbritoferreira.com";
 
-  const tileRanges = {
-    0: { minX: 0, maxX: 3, minY: 0, maxY: 3 },
-    1: { minX: 1, maxX: 6, minY: 1, maxY: 6 },
-    2: { minX: 2, maxX: 12, minY: 2, maxY: 12 },
-    3: { minX: 5, maxX: 25, minY: 5, maxY: 24 },
-    4: { minX: 10, maxX: 51, minY: 10, maxY: 49 },
-    5: { minX: 21, maxX: 103, minY: 21, maxY: 99 }
-  };
+const ILLEGAL_OPERATIONS_CSV =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQKs4MAkkAbPKVGFmCJNsv7GVwhh1Cn9-9REYoUTOk5g2IUqrAL8LDHTEQhz9i7A55gkPWMBoZrlov5/pub?gid=693716012&single=true&output=csv";
 
-  const map = L.map("map", {
-    crs: L.CRS.Simple,
-    minZoom: 0,
-    maxZoom: 5,
-    zoomControl: true,
-    attributionControl: true,
-    maxBoundsViscosity: 0.8
-  });
+const requestedLocationId =
+  new URLSearchParams(window.location.search).get("location");
 
-  // Establish the full map bounds using zoom-level 5 tiles.
+const tileRanges = {
+  0: { minX: 0, maxX: 3, minY: 0, maxY: 3 },
+  1: { minX: 1, maxX: 6, minY: 1, maxY: 6 },
+  2: { minX: 2, maxX: 12, minY: 2, maxY: 12 },
+  3: { minX: 5, maxX: 25, minY: 5, maxY: 24 },
+  4: { minX: 10, maxX: 51, minY: 10, maxY: 49 },
+  5: { minX: 20, maxX: 103, minY: 20, maxY: 99 }
+};
+
+const maxNativeZoom = 5;
+
+const map = L.map("map", {
+  crs: L.CRS.Simple,
+  minZoom: 0,
+  maxZoom: 7,
+  zoomSnap: 0,
+  zoomDelta: 0.5,
+  scrollWheelZoom: false,
+  smoothWheelZoom: true,
+  smoothSensitivity: 1,
+  zoomAnimation: true,
+  zoomAnimationThreshold: 4,
+  fadeAnimation: true,
+  zoomControl: true,
+  attributionControl: true,
+  maxBoundsViscosity: 1
+});
+
 const southWest = L.point(
-  tileRanges[5].minX * 256,
-  (tileRanges[5].maxY + 1) * 256
+  tileRanges[maxNativeZoom].minX * 256,
+  (tileRanges[maxNativeZoom].maxY + 1) * 256
 );
 
 const northEast = L.point(
-  (tileRanges[5].maxX + 1) * 256,
-  tileRanges[5].minY * 256
+  (tileRanges[maxNativeZoom].maxX + 1) * 256,
+  tileRanges[maxNativeZoom].minY * 256
 );
 
 const mapBounds = L.latLngBounds(
-  map.unproject(southWest, 5),
-  map.unproject(northEast, 5)
+  map.unproject(southWest, maxNativeZoom),
+  map.unproject(northEast, maxNativeZoom)
 );
 
-// Load the GTA VI map tiles.
-const tileLayer = L.tileLayer(
-  "gta6map/tiles/yanis,18/{z}/{z},{y},{x}.jpg",
+L.tileLayer(
+  `${BASE}/tiles/day/{z}/{z},{y},{x}.webp`,
   {
     tileSize: 256,
     minZoom: 0,
-    maxZoom: 5,
+    maxZoom: 7,
+    maxNativeZoom,
     noWrap: true,
     bounds: mapBounds,
     attribution:
-      'Map tiles © <a href="https://map.gtadb.org" target="_blank">GTADB contributors</a> (CC BY 4.0)'
+      'Base map © <a href="https://github.com/fbritoferreira/gta6" target="_blank">Open GTA 6 Map</a> contributors (CC BY 4.0)'
   }
 ).addTo(map);
 
-  map.setMaxBounds(mapBounds);
-  map.fitBounds(mapBounds);
+// ========================================
+// LOCATION LAYERS
+// ========================================
 
-  document.getElementById("zoomIn").addEventListener("click", () => {
-    map.zoomIn();
-  });
+const layerColors = {
+  convenience: "#FFFFFF",
+  gas: "#FFFFFF",
+  bars: "#FFFFFF",
+  towatm: "#FFFFFF",
+  illegal: "#E0AE43",
+  cards: "#398BFF",
+  books: "#9B78D0",
+  flamingos: "#FF79AE",
+  underwater: "#FFE600",
+  hoops: "#55B85C",
+  meditation: "#C5A6F2",
+  stunts: "#25C6B7",
+  stylemags: "#ED4B4B",
+  tattoomags: "#ED4B4B"
+};
 
-  document.getElementById("zoomOut").addEventListener("click", () => {
-    map.zoomOut();
-  });
+const layers = {
+  convenience: L.layerGroup(),
+  gas: L.layerGroup(),
+  bars: L.layerGroup(),
+  towatm: L.layerGroup(),
+  illegal: L.layerGroup(),
+  cards: L.layerGroup(),
+  books: L.layerGroup(),
+  flamingos: L.layerGroup(),
+  underwater: L.layerGroup(),
+  hoops: L.layerGroup(),
+  meditation: L.layerGroup(),
+  stunts: L.layerGroup(),
+  stylemags: L.layerGroup(),
+  tattoomags: L.layerGroup()
+};
 
-  document.getElementById("resetMap").addEventListener("click", () => {
-    map.fitBounds(mapBounds);
-  });
+// Keep a reference to every Illegal Operations marker.
+const markersByLocationId = new Map();
+
+// Selected-marker behavior.
+let selectedMarker = null;
+
+function selectMarker(marker) {
+  if (selectedMarker && selectedMarker !== marker) {
+    selectedMarker.setStyle({
+      radius: 7,
+      weight: 2,
+      color: "#101015"
+    });
+  }
+
+  selectedMarker = marker;
+
+  marker.setStyle({
+    radius: 11,
+    weight: 3,
+    color: "#FFACD0"
+  });
+
+  marker.bringToFront();
+}
+
+function clearSelectedMarker() {
+  if (!selectedMarker) return;
+
+  selectedMarker.setStyle({
+    radius: 7,
+    weight: 2,
+    color: "#101015"
+  });
+
+  selectedMarker = null;
+}
+
+// Clicking the map away from a marker clears selection.
+map.on("click", clearSelectedMarker);
+
+// ========================================
+// CSV READER FOR ILLEGAL OPERATIONS
+// ========================================
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (ch === '"') {
+      if (quoted && next === '"') {
+        cell += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (ch === "," && !quoted) {
+      row.push(cell);
+      cell = "";
+    } else if ((ch === "\n" || ch === "\r") && !quoted) {
+      if (ch === "\r" && next === "\n") i++;
+
+      row.push(cell);
+
+      if (row.some(value => value.trim() !== "")) {
+        rows.push(row);
+      }
+
+      row = [];
+      cell = "";
+    } else {
+      cell += ch;
+    }
+  }
+
+  row.push(cell);
+
+  if (row.some(value => value.trim() !== "")) {
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+function normalizeHeader(value) {
+  return String(value ?? "")
+    .replace(/^\uFEFF/, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+async function loadIllegalOperationIndex() {
+  const response = await fetch(
+    ILLEGAL_OPERATIONS_CSV + "&_=" + Date.now(),
+    { cache: "no-store" }
+  );
+
+  if (!response.ok) {
+    throw new Error("Could not load the Illegal Operations spreadsheet.");
+  }
+
+  const rows = parseCSV(await response.text());
+
+  if (rows.length < 2) {
+    throw new Error("The Illegal Operations spreadsheet is empty.");
+  }
+
+  const headers = rows[0].map(normalizeHeader);
+
+  const operationIdIndex = headers.indexOf("operation id");
+  const nameIndex = headers.indexOf("illegal operation");
+  const locationIdIndex = headers.indexOf("map location id");
+
+  if (
+    operationIdIndex < 0 ||
+    nameIndex < 0 ||
+    locationIdIndex < 0
+  ) {
+    throw new Error("Required Illegal Operations spreadsheet columns are missing.");
+  }
+
+  const operationIndex = new Map();
+
+  rows.slice(1).forEach(row => {
+    const operationId = String(row[operationIdIndex] ?? "").trim();
+    const name = String(row[nameIndex] ?? "").trim();
+    const locationId = String(row[locationIdIndex] ?? "").trim();
+
+    if (operationId && locationId) {
+      operationIndex.set(locationId, {
+        operationId,
+        name
+      });
+    }
+  });
+
+  return operationIndex;
+}
+
+// ========================================
+// POPUPS AND MARKERS
+// ========================================
+
+function createCircleMarker(location, color) {
+  return L.circleMarker(
+    [-location.y, location.x],
+    {
+      radius: 7,
+      color: "#101015",
+      weight: 2,
+      fillColor: color,
+      fillOpacity: 1
+    }
+  );
+}
+
+function createLocationPopup(location, operation) {
+  const popup = document.createElement("div");
+
+  const name = document.createElement("strong");
+  name.textContent = location.name || "Unknown location";
+  popup.appendChild(name);
+
+  if (location.type) {
+    const type = document.createElement("p");
+    type.textContent = location.type;
+    popup.appendChild(type);
+  }
+
+  if (location.confidence) {
+    const confidence = document.createElement("p");
+    confidence.textContent = "Source confidence: " + location.confidence;
+    popup.appendChild(confidence);
+  }
+
+  if (location.description) {
+    const description = document.createElement("p");
+    description.textContent = location.description;
+    popup.appendChild(description);
+  }
+
+  if (operation) {
+    const operationId = document.createElement("p");
+    operationId.textContent = "Operation ID: " + operation.operationId;
+    popup.appendChild(operationId);
+
+    const link = document.createElement("a");
+    link.href =
+      "gta6illegaloperations.html?operation=" +
+      encodeURIComponent(operation.operationId);
+
+    link.textContent = "View Operation Details ↗";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.color = "#FF79AE";
+    link.style.fontWeight = "bold";
+
+    popup.appendChild(link);
+  }
+
+  return popup;
+}
+
+function addLocation(location, layerName, operationIndex) {
+  // All categories now use simple circle markers.
+  // Flamingos receive their own pink color from layerColors.
+  const marker = createCircleMarker(
+    location,
+    layerColors[layerName]
+  );
+
+  const operation =
+    layerName === "illegal"
+      ? operationIndex.get(String(location.id))
+      : null;
+
+  marker.bindPopup(createLocationPopup(location, operation));
+
+  marker.on("click", () => {
+    if (selectedMarker === marker) {
+      clearSelectedMarker();
+    } else {
+      selectMarker(marker);
+    }
+  });
+
+  layers[layerName].addLayer(marker);
+
+  if (layerName === "illegal" && location.id) {
+    markersByLocationId.set(String(location.id), {
+      marker,
+      location
+    });
+  }
+}
+
+// ========================================
+// LOAD MAP LOCATIONS
+// ========================================
+
+async function loadMapLocations() {
+  let operationIndex = new Map();
+
+  try {
+    operationIndex = await loadIllegalOperationIndex();
+    console.log(
+      "Illegal Operations lookup loaded:",
+      operationIndex.size,
+      "records."
+    );
+  } catch (error) {
+    console.warn(
+      "Illegal Operations links could not be loaded:",
+      error
+    );
+  }
+
+  const response = await fetch(`${BASE}/data/locations.json`);
+
+  if (!response.ok) {
+    throw new Error("Could not load map locations.");
+  }
+
+  const locations = await response.json();
+
+  locations.forEach(location => {
+    // GENERAL LOCATIONS
+    if (location.kind === "store" && location.type === "Convenience store") {
+      addLocation(location, "convenience", operationIndex);
+    }
+
+    if (location.kind === "shop" && location.type === "Gas station") {
+      addLocation(location, "gas", operationIndex);
+    }
+
+    if (location.kind === "food" && location.type === "Bar") {
+      addLocation(location, "bars", operationIndex);
+    }
+
+    if (location.kind === "towatm") {
+      addLocation(location, "towatm", operationIndex);
+    }
+
+    // ILLEGAL OPERATIONS: exclude all Gang compounds.
+    if (location.kind === "gang" && location.type === "Gang operation") {
+      addLocation(location, "illegal", operationIndex);
+    }
+
+    // COLLECTIBLES
+    if (location.kind === "card") {
+      addLocation(location, "cards", operationIndex);
+    }
+
+    if (location.kind === "bookswap") {
+      addLocation(location, "books", operationIndex);
+    }
+
+    if (
+      location.kind === "magazine" &&
+      (location.type === "Magazine" || location.type === "Comics")
+    ) {
+      addLocation(location, "books", operationIndex);
+    }
+
+    if (location.kind === "flamingo") {
+      addLocation(location, "flamingos", operationIndex);
+    }
+
+    if (location.kind === "underwater") {
+      addLocation(location, "underwater", operationIndex);
+    }
+
+    // ACTIVITIES & CHALLENGES
+    if (location.kind === "hoop") {
+      addLocation(location, "hoops", operationIndex);
+    }
+
+    if (location.kind === "meditation") {
+      addLocation(location, "meditation", operationIndex);
+    }
+
+    if (location.kind === "stunt") {
+      addLocation(location, "stunts", operationIndex);
+    }
+
+    // DISCOVERIES & SECRETS
+    if (
+      location.kind === "magazine" &&
+      (
+        location.type === "Lucia's Magazine Style" ||
+        location.type === "Jason's Magazine Style"
+      )
+    ) {
+      addLocation(location, "stylemags", operationIndex);
+    }
+
+    if (location.kind === "magazine" && location.type === "Magazine Tattoo") {
+      addLocation(location, "tattoomags", operationIndex);
+    }
+  });
+
+  // Start layers according to their child checkbox settings.
+  document.querySelectorAll("[data-layer]").forEach(checkbox => {
+    if (checkbox.checked) {
+      const layer = layers[checkbox.dataset.layer];
+      if (layer) layer.addTo(map);
+    }
+  });
+
+  // Illegal Operations has one standalone checkbox.
+  if (document.getElementById("illegalToggle").checked) {
+    layers.illegal.addTo(map);
+  }
+
+  // If a database link opened this map, locate its exact marker.
+  if (requestedLocationId) {
+    const entry = markersByLocationId.get(requestedLocationId);
+
+    if (entry) {
+      const illegalToggle = document.getElementById("illegalToggle");
+      illegalToggle.checked = true;
+
+      layers.illegal.addTo(map);
+
+      map.setView(entry.marker.getLatLng(), 4.5);
+
+      selectMarker(entry.marker);
+      entry.marker.openPopup();
+    } else {
+      console.warn(
+        "No map marker found for location ID:",
+        requestedLocationId
+      );
+    }
+  }
+
+  console.log("GuacGaming map location layers loaded.");
+}
+
+loadMapLocations().catch(error => {
+  console.error("Map location loading error:", error);
+});
+
+// ========================================
+// LAYER CONTROLS
+// ========================================
+
+document.querySelectorAll("[data-layer]").forEach(checkbox => {
+  checkbox.addEventListener("change", () => {
+    const layer = layers[checkbox.dataset.layer];
+    if (!layer) return;
+
+    if (checkbox.checked) {
+      layer.addTo(map);
+    } else {
+      map.removeLayer(layer);
+    }
+  });
+});
+
+// Standalone Illegal Operations control.
+document.getElementById("illegalToggle").addEventListener("change", event => {
+  if (event.target.checked) {
+    layers.illegal.addTo(map);
+  } else {
+    map.removeLayer(layers.illegal);
+  }
+});
+
+// Parent and child checkbox controls.
+function setupCategoryToggle(parentId, groupName) {
+  const parent = document.getElementById(parentId);
+  const children = document.querySelectorAll(`[data-group="${groupName}"]`);
+
+  if (!parent || children.length === 0) return;
+
+  function updateParent() {
+    const checkedCount = [...children].filter(
+      checkbox => checkbox.checked
+    ).length;
+
+    parent.checked = checkedCount === children.length;
+    parent.indeterminate =
+      checkedCount > 0 && checkedCount < children.length;
+  }
+
+  parent.addEventListener("change", () => {
+    const shouldBeChecked = parent.checked;
+
+    children.forEach(checkbox => {
+      checkbox.checked = shouldBeChecked;
+      checkbox.dispatchEvent(new Event("change"));
+    });
+
+    updateParent();
+  });
+
+  children.forEach(checkbox => {
+    checkbox.addEventListener("change", updateParent);
+  });
+
+  updateParent();
+}
+
+setupCategoryToggle("generalToggle", "general");
+setupCategoryToggle("collectiblesToggle", "collectibles");
+setupCategoryToggle("activitiesToggle", "activities");
+setupCategoryToggle("discoveriesToggle", "discoveries");
+
+// ========================================
+// MAP VIEW AND BUTTONS
+// ========================================
+
+map.setMaxBounds(mapBounds);
+map.fitBounds(mapBounds);
+
+document.getElementById("zoomIn").addEventListener("click", () => {
+  map.zoomIn();
+});
+
+document.getElementById("zoomOut").addEventListener("click", () => {
+  map.zoomOut();
+});
+
+document.getElementById("resetMap").addEventListener("click", () => {
+  clearSelectedMarker();
+  map.fitBounds(mapBounds);
+});
+
+// ========================================
+// SIDEBAR
+// ========================================
+
+const mapLayout = document.querySelector(".map-layout");
+const sidebarToggle = document.getElementById("sidebarToggle");
+
+sidebarToggle.addEventListener("click", () => {
+  const isCollapsed = mapLayout.classList.toggle("sidebar-collapsed");
+
+  sidebarToggle.textContent = isCollapsed ? "+" : "−";
+  sidebarToggle.setAttribute("aria-expanded", String(!isCollapsed));
+  sidebarToggle.setAttribute(
+    "aria-label",
+    isCollapsed ? "Expand map legend" : "Collapse map legend"
+  );
+
+  setTimeout(() => {
+    map.invalidateSize();
+  }, 250);
+});
 </script>
-
 </body>
 </html>
+
