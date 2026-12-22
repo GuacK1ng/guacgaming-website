@@ -1,1 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101015">
+  <title>What If? | Alternate Paths — GTA VI | Guac Gaming</title>
+  <meta name="description" content="Explore GTA VI What If? videos, non-canon storylines, relationship variations and alternate chapter choices.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101015;
+      --panel: #1c1824;
+      --panel-2: #282033;
+      --line: #44334e;
+      --text: #f7f4fa;
+      --muted: #b9b0c3;
+      --purple: #8c65bd;
+      --pink: #ff79ae;
+      --pink-light: #ffacd0;
+      --gold: #e0ae43;
+      --green: #55b85c;
+      --red: #ed4b4b;
+      --radius: 14px;
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% -20%, #392746 0, var(--bg) 58%);
+      color: var(--text);
+      font: 16px/1.6 Arial, Helvetica, sans-serif;
+    }
+    a { color: var(--pink-light); text-decoration: none; }
+
+    .site-header, main, .site-footer {
+      width: min(1100px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+    .site-header { padding: 22px 0 8px; }
+    .back-link { display: inline-flex; gap: 8px; color: var(--muted); font-size: .92rem; }
+    .back-link:hover { color: var(--text); }
+    .hero { padding: 34px 0 24px; }
+    .eyebrow { color: var(--pink); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.08; }
+    .intro { max-width: 760px; color: var(--muted); margin: 0; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; margin: 18px 0 24px;
+    }
+    input[type="search"] {
+      flex: 1 1 240px; min-height: 42px; padding: 8px 14px;
+      border-radius: 9px; border: 1px solid var(--line); background: #100d15;
+      color: var(--text); font: inherit;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn, .refresh-btn {
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+      border-radius: 9px; padding: 9px 13px; font: inherit; font-size: .9rem; cursor: pointer;
+    }
+    .filter-btn.active { border-color: var(--pink); background: #3b2442; color: var(--pink-light); }
+    .filter-btn:hover, .refresh-btn:hover { border-color: var(--pink); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .video-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .thumb-wrap {
+      position: relative; aspect-ratio: 16 / 9; background: #0b0910; overflow: hidden;
+    }
+    .thumb-wrap img, .thumb-wrap iframe {
+      width: 100%; height: 100%; border: 0; display: block; object-fit: cover;
+    }
+    .play-btn {
+      position: absolute; inset: 0; margin: auto; width: 64px; height: 44px;
+      border-radius: 12px; border: 1px solid var(--pink); background: #101015d9;
+      color: var(--white); font-size: 1.1rem; cursor: pointer;
+    }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { color: var(--gold); font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .card-body h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+    .card-body p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .card-footer { margin-top: auto; padding-top: 8px; font-size: .9rem; font-weight: 700; }
+
+    .empty-state {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; text-align: center; color: var(--muted);
+    }
+
+    .site-footer {
+      padding: 34px 0 42px; border-top: 1px solid var(--line); margin-top: 40px;
+      color: var(--muted); font-size: .84rem;
+    }
+    .footer-brand { font-weight: 900; font-size: 18px; letter-spacing: 1px; margin-bottom: 6px; }
+    .guac { color: var(--green); } .gaming { color: var(--red); }
+
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="gta6.html">← Back to the GTA VI Hub</a>
+    <section class="hero">
+      <div class="eyebrow">Guac Gaming • Alternate Paths</div>
+      <h1>What If? | Alternate Paths</h1>
+      <p class="intro">
+        Non-canon storylines, rocky Jason &amp; Lucia relationship arcs, and alternate chapter
+        choices—built for players who finished the standard run and want to see what could have been.
+      </p>
+    </section>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Filter What If videos">
+      <input id="searchInput" type="search" placeholder="Search scenarios, chapters, choices...">
+      <div class="filters" id="categoryFilters">
+        <button type="button" class="filter-btn active" data-cat="all">All</button>
+        <button type="button" class="filter-btn" data-cat="relationship">Relationship</button>
+        <button type="button" class="filter-btn" data-cat="chapter choice">Chapter Choice</button>
+        <button type="button" class="filter-btn" data-cat="non-canon">Non-Canon</button>
+      </div>
+      <button type="button" class="refresh-btn" id="refreshBtn">↻ Refresh</button>
+    </section>
+
+    <section class="grid" id="videoGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="guac">GUAC</span><span class="gaming"> GAMING</span></div>
+    <p><a href="gta6.html">← Return to the GTA VI Hub</a></p>
+    <p>Grand Theft Auto VI is a trademark of Rockstar Games.</p>
+  </footer>
+
+  <script>
+    const CSV_URL = ""; // Optional: paste published Google Sheet CSV URL here
+
+    const FALLBACK_VIDEOS = [
+      {
+        title: "What If Jason & Lucia Split Early?",
+        description: "A look at the colder dialogue branches and tension shifts when trust drops.",
+        category: "Relationship",
+        chapter: "Chapter 2",
+        youtubeUrl: "https://www.youtube.com/@guacgaming"
+      },
+      {
+        title: "Refusing to Help in Chapter 2",
+        description: "What happens when you walk away instead of taking the standard route.",
+        category: "Chapter Choice",
+        chapter: "Chapter 2",
+        youtubeUrl: "https://www.youtube.com/@guacgaming"
+      }
+    ];
+
+    const grid = document.getElementById("videoGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filtersEl = document.getElementById("categoryFilters");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    let videos = [...FALLBACK_VIDEOS];
+    let activeCategory = "all";
+
+    function extractYouTubeId(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes("youtu.be")) return u.pathname.slice(1);
+        if (u.searchParams.get("v")) return u.searchParams.get("v");
+        const match = u.pathname.match(/\/(embed|shorts)\/([^/?]+)/);
+        return match ? match[2] : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = videos.filter(v => {
+        const catMatch = activeCategory === "all" || (v.category || "").toLowerCase() === activeCategory;
+        const textMatch = !q || `${v.title} ${v.description} ${v.chapter} ${v.category}`.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No What If? scenarios match that filter yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => {
+        const id = extractYouTubeId(v.youtubeUrl);
+        const thumb = id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "";
+        const tag = [v.chapter, v.category].filter(Boolean).join(" • ") || "Alternate Path";
+        return `
+          <article class="video-card" data-yt="${escapeHTML(id)}">
+            <div class="thumb-wrap">
+              ${thumb ? `<img src="${thumb}" alt="${escapeHTML(v.title)}" loading="lazy">` : ""}
+              ${id ? `<button type="button" class="play-btn" aria-label="Play ${escapeHTML(v.title)}">▶</button>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="tag">${escapeHTML(tag)}</div>
+              <h2>${escapeHTML(v.title)}</h2>
+              <p>${escapeHTML(v.description)}</p>
+              <div class="card-footer">
+                <a href="${escapeHTML(v.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    grid.addEventListener("click", e => {
+      const btn = e.target.closest(".play-btn");
+      if (!btn) return;
+      const card = btn.closest(".video-card");
+      const id = card.dataset.yt;
+      if (!id) return;
+      card.querySelector(".thumb-wrap").innerHTML =
+        `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    });
+
+    filtersEl.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      filtersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+
+    async function loadVideos() {
+      if (!CSV_URL) {
+        videos = [...FALLBACK_VIDEOS];
+        render();
+        return;
+      }
+      try {
+        const res = await fetch(CSV_URL, { cache: "no-store" });
+        const text = await res.text();
+        const rows = text.trim().split(/\r?\n/).map(r => r.split(",").map(c => c.replace(/^"|"$/g, "").trim()));
+        const headers = rows[0].map(h => h.toLowerCase());
+        const idx = name => headers.indexOf(name);
+        videos = rows.slice(1).map(r => ({
+          title: r[idx("title")] || "",
+          description: r[idx("description")] || "",
+          category: r[idx("category")] || "",
+          chapter: r[idx("chapter")] || "",
+          youtubeUrl: r[idx("youtube url")] || ""
+        })).filter(v => v.title);
+        render();
+      } catch {
+        videos = [...FALLBACK_VIDEOS];
+        render();
+      }
+    }
+
+    refreshBtn.addEventListener("click", loadVideos);
+    loadVideos();
+  </script>
+</body>
+</html>
